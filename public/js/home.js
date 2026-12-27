@@ -2,7 +2,7 @@ import { calm, castOf, day, digits, el, loadCatalog, pin, pinned } from './catal
 import { wordPath } from './block.js';
 import { progress } from './saves.js';
 
-const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink'];
+const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
 const wait = ms => new Promise(r => setTimeout(r, ms)), svg = (t, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); return n; };
 let floors = [], at = 0, busy = false, queued = null, grow = 1, raf = 0;
 
@@ -63,7 +63,7 @@ function about(f) {
     el('div', tile('a2 c-pink'), any && lead ? [
       el('div', { class: 'num' }, digits(lead.n), lead.of && el('i', {}, '/' + lead.of)),
       lead.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: lead.of }, (_, i) => el('i', { class: i < lead.n ? 'on' : '' }))),
-      el('p', { style: 'font-weight:750' }, lead.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.n.toLocaleString())))
+      el('p', { style: 'font-weight:750' }, lead.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.of ? `${s.n} of ${s.of}` : s.n.toLocaleString())))
     ] : [el('h2', {}, 'Your progress'), el('p', {}, 'Nothing here yet. Play once and your progress shows up on this tile.')]),
     f.controls?.length && el('div', tile('a3'), el('h2', {}, 'Controls'), el('dl', { class: 'keys' }, f.controls.map(([k, d]) => [el('dt', {}, k), el('dd', {}, d)]))),
     f.modes?.length && el('div', tile('a5'), el('h2', {}, 'Ways to play'), el('ul', { class: 'modes' }, f.modes.map(m => el('li', {}, m)))),
@@ -93,7 +93,7 @@ async function ride(i, first) {
 
 try {
   const games = await loadCatalog();
-  floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'pink' }];
+  floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'sky' }];
   dial(); directory();
   const want = floors.findIndex(f => f.id && f.id === location.hash.slice(1));
   await ride(want < 0 ? 0 : want, true);

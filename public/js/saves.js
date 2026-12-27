@@ -69,7 +69,8 @@ export function progress(g) {
   return (g.save?.show || []).map(s => {
     let v; try { v = JSON.parse(localStorage.getItem(s.key)); } catch { v = null; }
     for (const p of (s.path || '').split('.').filter(Boolean)) v = v?.[p];
-    const n = s.as === 'count' ? (v && typeof v === 'object' ? Object.keys(v).length : 0) : Number(v) || 0;
+    const list = v && typeof v === 'object' ? Object.values(v) : [];
+    const n = s.as === 'count' ? list.length : s.as === 'filled' ? list.filter(Boolean).length : s.as === 'sum' ? list.reduce((a, b) => a + (Number(b) || 0), 0) : Number(v) || 0;
     return { label: s.label, n, of: s.of || null };
   });
 }

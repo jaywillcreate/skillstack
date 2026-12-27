@@ -10,7 +10,7 @@ try {
   if (!g) oops('No such floor', 'That game is not in this building.');
   else if (!v) oops('That version is gone', `${g.title} has no version ${want}.`);
   else {
-    const color = ['mint', 'lemon', 'violet', 'pink'].includes(g.color) ? g.color : ['mint', 'lemon', 'violet', 'pink'][(g.floor - 1) % 4];
+    const color = ['mint', 'lemon', 'violet', 'pink', 'sky'].includes(g.color) ? g.color : ['mint', 'lemon', 'violet', 'pink'][(g.floor - 1) % 4];
     document.title = `${g.title} on Skillstack`; $('name').textContent = g.title; $('back').href = '/#' + g.id; $('bar').classList.add('c-' + color);
     $('ver').textContent = v.version === g.live ? `Version ${v.version}` : `Version ${v.version}, older`;
     $('saved').textContent = 'Progress saves by itself';

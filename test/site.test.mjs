@@ -82,6 +82,13 @@ test('the online workshop is off until it is set up', async () => {
 
 // A stand-in for the browser's storage, to test the save rules.
 class Store { m = new Map(); getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
+test('progress numbers follow the catalog', async () => {
+  globalThis.localStorage = new Store();
+  const { progress } = await import('../public/js/saves.js');
+  localStorage.setItem('k', '{"stars":[3,2,0,0],"done":[1,2],"best":{"run":7}}');
+  const show = [['stars', 'filled'], ['stars', 'sum'], ['done', 'count'], ['best.run', 'number'], ['gone', 'sum']].map(([path, as]) => ({ label: path, key: 'k', path, as }));
+  assert.deepEqual(progress({ save: { show } }).map(s => s.n), [2, 5, 2, 7, 0]);
+});
 test('progress survives an update, a rollback and a bad version', async () => {
   globalThis.localStorage = new Store();
   const s = await import('../public/js/saves.js'), g = cat().games[0], other = { id: 'other', title: 'Other', save: { keys: ['other'] } };

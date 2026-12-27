@@ -6,6 +6,7 @@ A game site shaped like an elevator. Every floor is another game: press a button
 | --- | --- | --- |
 | 1 | Waddle Legends | `public/games/waddle-legends` |
 | 2 | Sorahana | `public/games/sorahana` |
+| 3 | Zombie Kittens | `public/games/zombie-kittens` |
 
 There is nothing to install and no build step. You need Node 20 or newer.
 
@@ -78,10 +79,10 @@ If you give a game a new save format, keep reading the old one.
 
 `public/games/catalog.json` lists the games in floor order. Worth filling in for a new game:
 
-- `color`: `mint`, `lemon`, `violet` or `pink`
+- `color`: `mint`, `lemon`, `violet`, `pink` or `sky`
 - `controls`, `modes`: the lists on the floor's tiles
 - `cast`: cut-out characters that stand in front of the big letters. Without it, `poster` fills the doorway.
-- `save.show`: which numbers from the save appear as progress
+- `save.show`: which numbers from the save appear as progress. `as` is `number`, `count` (how many entries), `filled` (how many are not zero) or `sum`
 
 Games run on the same web address as the site, so only publish games you trust.
 

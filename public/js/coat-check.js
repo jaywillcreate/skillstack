@@ -1,7 +1,7 @@
 import { castOf, day, digits, el, loadCatalog } from './catalog.js';
 import { copies, current, handIn, keepCopy, lastVersion, progress, restore, ticket } from './saves.js';
 
-const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink'];
+const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
 let games = [], hush;
 const say = t => { $('toast').textContent = t; clearTimeout(hush); hush = setTimeout(() => { $('toast').textContent = ''; }, 5000); };
 const when = d => `${day(d)}, ${new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;

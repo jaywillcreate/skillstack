@@ -33,7 +33,7 @@
           {
             "src": "/art/cast/waddle-bard.webp",
             "x": 10.5,
-            "w": 31.0,
+            "w": 31,
             "y": 5
           },
           {
@@ -44,14 +44,14 @@
           },
           {
             "src": "/art/cast/waddle-zerk.webp",
-            "x": 48.0,
-            "w": 26.0,
+            "x": 48,
+            "w": 26,
             "y": 7
           },
           {
             "src": "/art/cast/waddle-paladin.webp",
-            "x": 29.0,
-            "w": 42.0,
+            "x": 29,
+            "w": 42,
             "y": 0
           }
         ]
@@ -166,7 +166,7 @@
             "src": "/art/cast/sorahana-ume.webp",
             "x": 28.9,
             "w": 26.2,
-            "y": 0.0
+            "y": 0
           }
         ]
       },
@@ -239,6 +239,154 @@
           "notes": "First version on Skillstack",
           "files": 16,
           "bytes": 2218825
+        }
+      ]
+    },
+    {
+      "id": "zombie-kittens",
+      "title": "Zombie Kittens",
+      "line": "Nine undead kittens scratch, bite and hairball a whole town into joining their horde.",
+      "kind": "Side-scrolling platformer",
+      "poster": "/art/zombie-kittens.webp",
+      "posterAlt": "Nine zombie kittens prowling outside a leaking power plant at dusk",
+      "controls": [
+        [
+          "WASD or arrows",
+          "Run, climb, drop"
+        ],
+        [
+          "Space",
+          "Jump, twice for double"
+        ],
+        [
+          "J and K",
+          "Scratch, bite"
+        ],
+        [
+          "L",
+          "Hairball"
+        ],
+        [
+          "Shift",
+          "Dash"
+        ],
+        [
+          "I",
+          "Special power"
+        ],
+        [
+          "F",
+          "Send in the horde"
+        ],
+        [
+          "E and Q",
+          "Swap kitten"
+        ]
+      ],
+      "modes": [
+        "Eight levels, each with a boss",
+        "A twelve-scene animated origin story",
+        "Nine kittens, each with a special power",
+        "Arcade rush mode",
+        "One-on-one fights, alone or with a friend",
+        "Badges, and upgrades from the Claw Mart"
+      ],
+      "save": {
+        "keys": [
+          "zombie-kittens-1"
+        ],
+        "show": [
+          {
+            "label": "Levels cleared",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "filled",
+            "of": 8
+          },
+          {
+            "label": "Stars",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "sum",
+            "of": 24
+          },
+          {
+            "label": "Best rush, infected",
+            "key": "zombie-kittens-1",
+            "path": "rush",
+            "as": "number"
+          }
+        ]
+      },
+      "players": "One or two players",
+      "color": "pink",
+      "cast": {
+        "ratio": 2.2,
+        "cast": [
+          {
+            "src": "/art/cast/zombie-zoink.webp",
+            "x": -2.8,
+            "w": 31.7,
+            "y": 37
+          },
+          {
+            "src": "/art/cast/zombie-tucker.webp",
+            "x": 71.2,
+            "w": 31.7,
+            "y": 37
+          },
+          {
+            "src": "/art/cast/zombie-moomoo.webp",
+            "x": 15.7,
+            "w": 31.7,
+            "y": 40
+          },
+          {
+            "src": "/art/cast/zombie-lola.webp",
+            "x": 52.7,
+            "w": 31.7,
+            "y": 40
+          },
+          {
+            "src": "/art/cast/zombie-finnie.webp",
+            "x": 34.2,
+            "w": 31.7,
+            "y": 42
+          },
+          {
+            "src": "/art/cast/zombie-winky.webp",
+            "x": -1.6,
+            "w": 37.1,
+            "y": 3
+          },
+          {
+            "src": "/art/cast/zombie-gypsy.webp",
+            "x": 64.3,
+            "w": 37.3,
+            "y": 3
+          },
+          {
+            "src": "/art/cast/zombie-cece.webp",
+            "x": 25.5,
+            "w": 26.0,
+            "y": 0
+          },
+          {
+            "src": "/art/cast/zombie-roscoe.webp",
+            "x": 39.6,
+            "w": 40.8,
+            "y": 0
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-27",
+          "notes": "First version on Skillstack",
+          "files": 107,
+          "bytes": 72128402
         }
       ]
     }
