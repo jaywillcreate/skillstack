@@ -1,0 +1,75 @@
+// Progress. Games keep their own saves in this browser's storage; this file reads, copies and moves them.
+// All versions of a game share one save, so an update or a rollback never starts anyone over.
+// Before a save meets a different version, a copy is kept, in case that version can't read it.
+const MINE = 'skillstack.', KEEP = 8;
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(MINE + k)) ?? d; } catch { return d; } };
+const write = (k, v) => { try { localStorage.setItem(MINE + k, JSON.stringify(v)); return true; } catch { return false; } };
+
+/** Keys named in the catalog, plus any this browser has seen the game write. */
+export const keysOf = g => [...new Set([...(g.save?.keys || []), ...read('keys.' + g.id, [])])];
+export function learn(g, key) {
+  if (!key || key.startsWith(MINE) || keysOf(g).includes(key)) return;
+  write('keys.' + g.id, [...read('keys.' + g.id, []), key]);
+}
+export function current(g) {
+  const data = {};
+  for (const k of keysOf(g)) { let v = null; try { v = localStorage.getItem(k); } catch { /* storage is off */ } if (v !== null) data[k] = v; }
+  return Object.keys(data).length ? data : null;
+}
+export const copies = g => read('copies.' + g.id, []);
+export function keepCopy(g, version, why) {
+  const data = current(g);
+  if (!data) return false;
+  const list = copies(g);
+  if (list[0] && JSON.stringify(list[0].data) === JSON.stringify(data)) return true;
+  const at = new Date(Math.max(Date.now(), list[0] ? Date.parse(list[0].at) + 1 : 0)).toISOString(); // `at` names the copy, so it must be unique
+  const next = [{ at, version, why, data }, ...list].slice(0, KEEP);
+  while (next.length && !write('copies.' + g.id, next)) next.pop(); // storage full: let the oldest go
+  return next.length > 0;
+}
+function put(g, data) {
+  for (const k of keysOf(g)) if (!(k in data)) localStorage.removeItem(k);
+  for (const [k, v] of Object.entries(data)) { learn(g, k); localStorage.setItem(k, v); }
+}
+export const lastVersion = g => read('last.' + g.id, null);
+export function restore(g, at) {
+  const c = copies(g).find(x => x.at === at);
+  if (!c) return false;
+  keepCopy(g, lastVersion(g), 'Before putting back an older copy');
+  put(g, c.data);
+  return true;
+}
+/** Called when a game is about to open. */
+export function arriving(g, version) {
+  const last = lastVersion(g);
+  if (last && last !== version) keepCopy(g, last, `Before moving to version ${version}`);
+  write('last.' + g.id, version);
+  navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear progress when space runs low
+}
+export function ticket(g) {
+  const data = current(g);
+  return data && { skillstack: 1, game: g.id, version: lastVersion(g), at: new Date().toISOString(), data };
+}
+export function handIn(games, text) {
+  let t; try { t = JSON.parse(text); } catch { throw new Error('That file is not a Skillstack ticket.'); }
+  if (t?.skillstack !== 1 || typeof t.data !== 'object' || !t.data) throw new Error('That file is not a Skillstack ticket.');
+  const g = games.find(x => x.id === t.game);
+  if (!g) throw new Error('That ticket is for a game that is not here.');
+  const e = Object.entries(t.data);
+  if (!e.length || e.some(([k, v]) => typeof v !== 'string' || k.startsWith(MINE))) throw new Error('That ticket is damaged.');
+  // A ticket may only touch this game's own saves.
+  const theirs = games.filter(x => x !== g).flatMap(keysOf);
+  if (e.some(([k]) => theirs.includes(k))) throw new Error('That ticket is damaged.');
+  keepCopy(g, lastVersion(g), 'Before handing in a ticket');
+  put(g, t.data);
+  return g;
+}
+/** The numbers worth showing, following the `save.show` list in the catalog. */
+export function progress(g) {
+  return (g.save?.show || []).map(s => {
+    let v; try { v = JSON.parse(localStorage.getItem(s.key)); } catch { v = null; }
+    for (const p of (s.path || '').split('.').filter(Boolean)) v = v?.[p];
+    const n = s.as === 'count' ? (v && typeof v === 'object' ? Object.keys(v).length : 0) : Number(v) || 0;
+    return { label: s.label, n, of: s.of || null };
+  });
+}

@@ -1,0 +1,104 @@
+import { calm, castOf, day, digits, el, loadCatalog, pin, pinned } from './catalog.js';
+import { wordPath } from './block.js';
+import { progress } from './saves.js';
+
+const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink'];
+const wait = ms => new Promise(r => setTimeout(r, ms)), svg = (t, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+let floors = [], at = 0, busy = false, queued = null, grow = 1, raf = 0;
+
+const color = f => COLORS.includes(f.color) ? f.color : COLORS[(f.floor - 1) % 4];
+const versionFor = g => pinned(g) || g.live;
+const playUrl = (g, v = versionFor(g)) => `/play?game=${g.id}` + (v === g.live ? '' : `&v=${v}`);
+
+function letters() {
+  const w = giant.clientWidth, h = giant.clientHeight, f = floors[at];
+  giant.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  giant.firstElementChild.setAttribute('d', f?.cast || !f?.poster ? wordPath(f?.title || '', w, h, { grow, lead: Math.max(10, h * .03), mid: f?.cast ? .34 : .5 }) : '');
+}
+function stretch(from, to, ms) {
+  cancelAnimationFrame(raf);
+  if (calm()) { grow = to; return letters(); }
+  const t0 = performance.now(), step = t => { const q = Math.min(1, (t - t0) / ms), e = 1 - (1 - q) ** 3; grow = from + (to - from) * e; letters(); if (q < 1) raf = requestAnimationFrame(step); };
+  grow = from; letters(); raf = requestAnimationFrame(step);
+}
+function doorNumber(f) {
+  for (const s of cab.querySelectorAll('.door svg')) { s.setAttribute('viewBox', '0 0 100 160'); s.firstElementChild.setAttribute('d', wordPath(String(f.floor), 100, 160)); }
+  cab.style.setProperty('--next', `var(--${color(f)})`);
+}
+function scene(f) {
+  cab.className = cab.className.replace(/c-\w+/, 'c-' + color(f));
+  const box = $('scene');
+  if (f.cast) box.replaceChildren(castOf(f, 'hop' + (f.cast.ratio > 1.5 ? ' wide' : '')));
+  else if (f.poster) box.replaceChildren(el('img', { class: 'poster', src: f.poster, alt: f.posterAlt || f.title, style: `object-position:${f.focus || '50% 50%'}` }));
+  else box.replaceChildren();
+  const go = $('go');
+  if (f.vacant) { go.removeAttribute('href'); go.className = 'go off'; go.textContent = 'Opening one day'; }
+  else { const p = pinned(f); go.href = playUrl(f); go.className = 'go'; go.replaceChildren('Play ' + f.title, ...(p ? [el('small', {}, `Version ${p}, your choice`)] : [])); }
+}
+function panel() {
+  $('floors').replaceChildren(...[...floors].reverse().map(f => el('button', { class: 'fl c-' + color(f), type: 'button', 'aria-pressed': String(f === floors[at]), 'aria-label': `Floor ${f.floor}, ${f.title}`, onclick: () => ride(floors.indexOf(f)) }, el('b', {}, digits(f.floor)), el('span', {}, f.title))));
+  $('floors').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+const spread = () => Math.min(66, 22 * (floors.length - 1) || 0), angle = i => floors.length < 2 ? 0 : -spread() + 2 * spread() * i / (floors.length - 1);
+function dial() {
+  const s = svg('svg', { viewBox: '0 0 240 128' });
+  s.append(svg('path', { d: 'M8 128A112 112 0 0 1 232 128H176A56 56 0 0 0 64 128Z', fill: '#fff' }));
+  if (floors.length <= 9) floors.forEach((f, i) => { const a = (angle(i) - 90) * Math.PI / 180, t = svg('text', { x: 120 + 84 * Math.cos(a), y: 128 + 84 * Math.sin(a) + 11, 'text-anchor': 'middle', 'font-family': 'Squada', 'font-size': 34, fill: '#100C18' }); t.textContent = f.floor; s.append(t); });
+  const n = svg('g', { class: 'needle' }); n.style.transformOrigin = '120px 128px'; n.append(svg('path', { d: 'M108 128L120 66L132 128Z', fill: '#100C18' })); s.append(n);
+  $('dial').replaceChildren(s, el('p', { class: 'sq' }, el('span', {}, 'Floor'), el('em', { style: 'font-style:normal' })));
+}
+function point(i) { const n = $('dial').querySelector('.needle'); n.style.transform = `rotate(${angle(i)}deg)`; $('dial').querySelector('em').replaceChildren(digits(floors[i].floor)); }
+
+function about(f) {
+  document.title = f.vacant ? 'Skillstack: every floor is another game' : `${f.title} on Skillstack`;
+  const box = $('about');
+  if (f.vacant) return box.replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'Vacant'), el('p', {}, 'Nobody has moved in yet. The next game opens on this floor.')));
+  const stats = progress(f), any = stats.some(s => s.n), lead = stats.find(s => s.of) || stats[0], rest = stats.filter(s => s !== lead), chosen = versionFor(f);
+  const tile = c => ({ class: 'tile ' + c });
+  box.replaceChildren(...[
+    el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.')),
+    el('div', tile('a2 c-pink'), any && lead ? [
+      el('div', { class: 'num' }, digits(lead.n), lead.of && el('i', {}, '/' + lead.of)),
+      lead.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: lead.of }, (_, i) => el('i', { class: i < lead.n ? 'on' : '' }))),
+      el('p', { style: 'font-weight:750' }, lead.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.n.toLocaleString())))
+    ] : [el('h2', {}, 'Your progress'), el('p', {}, 'Nothing here yet. Play once and your progress shows up on this tile.')]),
+    f.controls?.length && el('div', tile('a3'), el('h2', {}, 'Controls'), el('dl', { class: 'keys' }, f.controls.map(([k, d]) => [el('dt', {}, k), el('dd', {}, d)]))),
+    f.modes?.length && el('div', tile('a5'), el('h2', {}, 'Ways to play'), el('ul', { class: 'modes' }, f.modes.map(m => el('li', {}, m)))),
+    el('div', tile('a6'), el('h2', {}, 'Versions'), el('p', { style: 'margin-bottom:14px;max-width:58ch' }, 'Liked it better before? Older versions stay playable, and your progress comes with you.'), f.versions.map(v => el('div', { class: 'ver' }, el('span', { class: 'sq' }, v.version), el('div', {}, v.notes, el('small', {}, day(v.date) + (v.version === f.live ? ', current version' : ''))),
+      v.version === chosen ? el('span', { class: 'tag' }, 'You play this one') : el('button', { class: 'btn line', type: 'button', onclick: () => { pin(f, v.version); scene(f); about(f); $('about').querySelector('.tag')?.scrollIntoView({ block: 'nearest' }); } }, 'Use this version'))))
+  ].filter(Boolean));
+}
+function directory() {
+  $('rows').replaceChildren(...floors.filter(f => !f.vacant).reverse().map(f => el('button', { class: `tile fold row c-${color(f)}`, type: 'button', onclick: () => { $('lift').scrollIntoView(); ride(floors.indexOf(f)); } },
+    el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, f.title), el('span', { class: 'kind' }, f.kind, el('br'), f.players || ''), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
+}
+async function ride(i, first) {
+  if (busy) { queued = i; return; }
+  if (i === at && !first) return;
+  busy = true;
+  const f = floors[i];
+  doorNumber(f);
+  if (!first) { cab.classList.add('shut'); stretch(1, 0, 420); if (!calm()) await wait(520); }
+  at = i; panel(); point(i); scene(f); about(f); grow = 0; letters();
+  if (!calm()) await wait(first ? 260 : 460);
+  cab.classList.remove('shut'); stretch(0, 1, 760);
+  history.replaceState(null, '', f.vacant ? '/' : '#' + f.id);
+  if (!calm()) await wait(420);
+  busy = false;
+  if (queued != null) { const q = queued; queued = null; ride(q); }
+}
+
+try {
+  const games = await loadCatalog();
+  floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'pink' }];
+  dial(); directory();
+  const want = floors.findIndex(f => f.id && f.id === location.hash.slice(1));
+  await ride(want < 0 ? 0 : want, true);
+  new ResizeObserver(letters).observe(shaft);
+  addEventListener('hashchange', () => { const i = floors.findIndex(f => f.id && f.id === location.hash.slice(1)); if (i >= 0) ride(i); });
+  $('go').addEventListener('click', e => { if (!e.currentTarget.hasAttribute('href') || calm() || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const to = e.currentTarget.href; doorNumber(floors[at]); cab.classList.add('shut'); setTimeout(() => { location.href = to; }, 480); });
+  addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); about(floors[at]); } });
+} catch (e) {
+  console.error(e);
+  $('about').replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'The elevator is stuck'), el('p', {}, 'The list of games did not load. Check your connection, then reload the page.')));
+}

@@ -1,0 +1,14 @@
+{
+  "name": "skillstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A game site shaped like an elevator. Every floor is another game.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "game": "node scripts/game.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

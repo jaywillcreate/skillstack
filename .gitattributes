@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/games/*/*/** -text
+*.webp binary
+*.woff2 binary

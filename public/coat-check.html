@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coat check, Skillstack</title>
+<meta name="description" content="Your progress in every game: take a ticket, move it to another device, or put an older copy back.">
+<meta name="theme-color" content="#EDE7F3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/squada.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top"><a class="brand sq" href="/"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M8 0H30V5L26 9H8ZM4 11.500H26V16.500L22 20.500H4ZM0 23H22V28L18 32H0Z"/></svg>Skillstack</a><a href="/">Back to the elevator</a></header>
+<main class="page"><h1>Coat check</h1><p class="lead">Your progress hangs here, in this browser, and stays put when a game is updated or rolled back. Take a ticket to move it to another device or keep a spare.</p><div class="tickets" id="tickets"></div><p class="toast" id="toast" role="status"></p><input type="file" id="pick" accept=".json,application/json" hidden></main>
+<noscript><p class="tile">Skillstack needs JavaScript to run its games. Turn it on in your browser settings, then reload.</p></noscript>
+<script type="module" src="/js/coat-check.js"></script>
+</body>
+</html>

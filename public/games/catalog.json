@@ -1,0 +1,246 @@
+{
+  "games": [
+    {
+      "id": "waddle-legends",
+      "title": "Waddle Legends",
+      "line": "Seven penguins with superpowers set out to cool the planet, one furious boss at a time.",
+      "kind": "Action adventure",
+      "players": "One or two players",
+      "color": "mint",
+      "poster": "/art/waddle-legends.webp",
+      "posterAlt": "A snowy harbour village under green northern lights, with seven penguin heroes",
+      "cast": {
+        "ratio": 2.35,
+        "cast": [
+          {
+            "src": "/art/cast/waddle-pyro.webp",
+            "x": -4.2,
+            "w": 30.4,
+            "y": 8
+          },
+          {
+            "src": "/art/cast/waddle-mech.webp",
+            "x": 74.6,
+            "w": 28.8,
+            "y": 8
+          },
+          {
+            "src": "/art/cast/waddle-chrono.webp",
+            "x": 59.1,
+            "w": 30.8,
+            "y": 5
+          },
+          {
+            "src": "/art/cast/waddle-bard.webp",
+            "x": 10.5,
+            "w": 31.0,
+            "y": 5
+          },
+          {
+            "src": "/art/cast/waddle-shinobi.webp",
+            "x": 25.9,
+            "w": 26.1,
+            "y": 7
+          },
+          {
+            "src": "/art/cast/waddle-zerk.webp",
+            "x": 48.0,
+            "w": 26.0,
+            "y": 7
+          },
+          {
+            "src": "/art/cast/waddle-paladin.webp",
+            "x": 29.0,
+            "w": 42.0,
+            "y": 0
+          }
+        ]
+      },
+      "controls": [
+        [
+          "Arrows or WASD",
+          "Move, jump, block"
+        ],
+        [
+          "J and K",
+          "Light and heavy hit"
+        ],
+        [
+          "L and I",
+          "Specials"
+        ],
+        [
+          "U",
+          "Ultimate"
+        ],
+        [
+          "O",
+          "Belly slide"
+        ],
+        [
+          "E",
+          "Swap partner"
+        ]
+      ],
+      "modes": [
+        "Six worlds to heal, each with its own boss",
+        "A ten-chapter story film",
+        "Dojo and boss rush",
+        "Two-player duels",
+        "A guide to all 18 penguin species"
+      ],
+      "save": {
+        "keys": [
+          "frost-seven-v1"
+        ],
+        "show": [
+          {
+            "label": "Worlds healed",
+            "key": "frost-seven-v1",
+            "path": "cleared",
+            "as": "count",
+            "of": 6
+          },
+          {
+            "label": "Penguins rescued",
+            "key": "frost-seven-v1",
+            "path": "rescued",
+            "as": "count"
+          },
+          {
+            "label": "Longest combo",
+            "key": "frost-seven-v1",
+            "path": "st.combo",
+            "as": "number"
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "notes": "First version on Skillstack",
+          "files": 22,
+          "bytes": 2370726
+        }
+      ]
+    },
+    {
+      "id": "sorahana",
+      "title": "Sorahana",
+      "line": "Five fighters, five sparks of one last firework, and a duel for the color each of them lost.",
+      "kind": "Fighting",
+      "players": "One or two players",
+      "color": "lemon",
+      "poster": "/art/sorahana.webp",
+      "posterAlt": "Five anime fighters lined up at a red shrine gate in blossom season",
+      "cast": {
+        "ratio": 1.445,
+        "cast": [
+          {
+            "src": "/art/cast/sorahana-nagi.webp",
+            "x": 85.4,
+            "w": 14.6,
+            "y": 8.5
+          },
+          {
+            "src": "/art/cast/sorahana-bonta.webp",
+            "x": 67.5,
+            "w": 30.8,
+            "y": 5.9
+          },
+          {
+            "src": "/art/cast/sorahana-amara.webp",
+            "x": 44.6,
+            "w": 27.5,
+            "y": 5.5
+          },
+          {
+            "src": "/art/cast/sorahana-hibari.webp",
+            "x": 16.9,
+            "w": 20.1,
+            "y": 2.6
+          },
+          {
+            "src": "/art/cast/sorahana-ume.webp",
+            "x": 28.9,
+            "w": 26.2,
+            "y": 0.0
+          }
+        ]
+      },
+      "controls": [
+        [
+          "WASD",
+          "Move, jump, crouch"
+        ],
+        [
+          "J, K and L",
+          "Light, heavy, weapon"
+        ],
+        [
+          "U and I",
+          "Powers"
+        ],
+        [
+          "O",
+          "Super"
+        ],
+        [
+          "Space",
+          "Guard"
+        ],
+        [
+          "H",
+          "Throw"
+        ]
+      ],
+      "modes": [
+        "Story with five endings",
+        "Versus the computer",
+        "Two players on one keyboard",
+        "Gauntlet: one life bar, endless rivals",
+        "Combo trials and training"
+      ],
+      "save": {
+        "keys": [
+          "sorahana.opt",
+          "sorahana.rec",
+          "sorahana.clear"
+        ],
+        "show": [
+          {
+            "label": "Stories finished",
+            "key": "sorahana.clear",
+            "path": "",
+            "as": "count",
+            "of": 5
+          },
+          {
+            "label": "Longest combo",
+            "key": "sorahana.rec",
+            "path": "combo",
+            "as": "number"
+          },
+          {
+            "label": "Best gauntlet score",
+            "key": "sorahana.rec",
+            "path": "run",
+            "as": "number"
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "notes": "First version on Skillstack",
+          "files": 16,
+          "bytes": 2218825
+        }
+      ]
+    }
+  ]
+}
