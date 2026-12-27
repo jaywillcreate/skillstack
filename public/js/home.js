@@ -37,7 +37,10 @@ function scene(f) {
 }
 function panel() {
   $('floors').replaceChildren(...[...floors].reverse().map(f => el('button', { class: 'fl c-' + color(f), type: 'button', 'aria-pressed': String(f === floors[at]), 'aria-label': `Floor ${f.floor}, ${f.title}`, onclick: () => ride(floors.indexOf(f)) }, el('b', {}, digits(f.floor)), el('span', {}, f.title))));
-  $('floors').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // Bring the lit button into view inside its own panel. scrollIntoView would move the whole page.
+  const box = $('floors'), b = box.querySelector('[aria-pressed=true]').getBoundingClientRect(), r = box.getBoundingClientRect();
+  if (b.top < r.top || b.bottom > r.bottom) box.scrollTop += b.top - r.top - (r.height - b.height) / 2;
+  if (b.left < r.left || b.right > r.right) box.scrollLeft += b.left - r.left - (r.width - b.width) / 2;
 }
 const spread = () => Math.min(66, 22 * (floors.length - 1) || 0), angle = i => floors.length < 2 ? 0 : -spread() + 2 * spread() * i / (floors.length - 1);
 function dial() {
