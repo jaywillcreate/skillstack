@@ -44,11 +44,22 @@ export function arriving(g, version) {
   const last = lastVersion(g);
   if (last && last !== version) keepCopy(g, last, `Before moving to version ${version}`);
   write('last.' + g.id, version);
+  write('plays.' + g.id, read('plays.' + g.id, 0) + 1);
   navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear progress when space runs low
 }
 export function ticket(g) {
   const data = current(g);
   return data && { skillstack: 1, game: g.id, version: lastVersion(g), at: new Date().toISOString(), data };
+}
+const mark = g => { const s = JSON.stringify(current(g)); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h; };
+/** Remembers which progress is already safe in a ticket. */
+export const ticketTaken = g => write('ticket.' + g.id, { mark: mark(g), plays: read('plays.' + g.id, 0) });
+export const notNow = (g, days = 14) => write('later.' + g.id, Date.now() + days * 864e5);
+/** True when a player has real progress, has come back a few times, and has no ticket for it. */
+export function wantsTicket(g, now = Date.now()) {
+  if (!current(g) || !(g.save?.show?.length ? progress(g).some(s => s.n > 0) : true) || read('later.' + g.id, 0) > now) return false;
+  const t = read('ticket.' + g.id, null);
+  return read('plays.' + g.id, 0) - (t?.plays || 0) >= 3 && t?.mark !== mark(g);
 }
 export function handIn(games, text) {
   let t; try { t = JSON.parse(text); } catch { throw new Error('That file is not a Skillstack ticket.'); }
@@ -62,6 +73,7 @@ export function handIn(games, text) {
   if (e.some(([k]) => theirs.includes(k))) throw new Error('That ticket is damaged.');
   keepCopy(g, lastVersion(g), 'Before handing in a ticket');
   put(g, t.data);
+  ticketTaken(g);
   return g;
 }
 /** The numbers worth showing, following the `save.show` list in the catalog. */

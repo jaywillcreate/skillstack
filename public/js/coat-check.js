@@ -1,15 +1,14 @@
 import { castOf, day, digits, el, loadCatalog } from './catalog.js';
-import { copies, current, handIn, keepCopy, lastVersion, progress, restore, ticket } from './saves.js';
+import { copies, current, handIn, keepCopy, lastVersion, progress, restore } from './saves.js';
+import { takeTicket } from './ticket.js';
+import './app.js';
 
 const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
 let games = [], hush;
 const say = t => { $('toast').textContent = t; clearTimeout(hush); hush = setTimeout(() => { $('toast').textContent = ''; }, 5000); };
 const when = d => `${day(d)}, ${new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;
 
-function take(g) {
-  const t = ticket(g), a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(t)], { type: 'application/json' })), download: `skillstack-${g.id}-ticket.json` });
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say('Ticket downloaded. Hand it in on any device.');
-}
+const take = g => { if (takeTicket(g)) say('Ticket downloaded. Hand it in on any device.'); };
 function draw() {
   $('tickets').replaceChildren(...games.map(g => {
     const has = !!current(g), list = copies(g), stats = progress(g), color = COLORS.includes(g.color) ? g.color : COLORS[(g.floor - 1) % 4];

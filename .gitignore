@@ -5,3 +5,6 @@ node_modules/
 !.env.example
 .workshop/
 .DS_Store
+# made on every deploy
+public/floor/
+public/built/

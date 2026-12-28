@@ -9,6 +9,7 @@
       "color": "mint",
       "poster": "/art/waddle-legends.webp",
       "posterAlt": "A snowy harbour village under green northern lights, with seven penguin heroes",
+      "share": "/art/share/waddle-legends.jpg",
       "cast": {
         "ratio": 2.35,
         "cast": [
@@ -82,6 +83,71 @@
           "Swap partner"
         ]
       ],
+      "touch": [
+        [
+          "Arrows",
+          "Move"
+        ],
+        [
+          "Jump",
+          "Jump"
+        ],
+        [
+          "Hit and Heavy",
+          "Light and heavy hit"
+        ],
+        [
+          "Sp. 1 and Sp. 2",
+          "Specials"
+        ],
+        [
+          "Super",
+          "Ultimate"
+        ],
+        [
+          "Block and Slide",
+          "Block, belly slide"
+        ],
+        [
+          "Swap",
+          "Swap partner"
+        ]
+      ],
+      "pad": [
+        [
+          "Stick or D-pad",
+          "Move"
+        ],
+        [
+          "A",
+          "Jump"
+        ],
+        [
+          "X and Y",
+          "Light and heavy hit"
+        ],
+        [
+          "B and RB",
+          "Specials"
+        ],
+        [
+          "RT",
+          "Ultimate"
+        ],
+        [
+          "LT",
+          "Block"
+        ],
+        [
+          "LB",
+          "Belly slide"
+        ],
+        [
+          "View",
+          "Swap partner"
+        ]
+      ],
+      "turn": true,
       "modes": [
         "Six worlds to heal, each with its own boss",
         "A ten-chapter story film",
@@ -135,6 +201,7 @@
       "color": "lemon",
       "poster": "/art/sorahana.webp",
       "posterAlt": "Five anime fighters lined up at a red shrine gate in blossom season",
+      "share": "/art/share/sorahana.jpg",
       "cast": {
         "ratio": 1.445,
         "cast": [
@@ -196,6 +263,62 @@
           "Throw"
         ]
       ],
+      "touch": [
+        [
+          "Left stick",
+          "Move, jump, crouch"
+        ],
+        [
+          "Push a side twice",
+          "Dash"
+        ],
+        [
+          "Light, Heavy, Arms",
+          "Attacks"
+        ],
+        [
+          "力1 and 力2",
+          "Powers"
+        ],
+        [
+          "奥義",
+          "Super"
+        ],
+        [
+          "Guard and Throw",
+          "Block, grab"
+        ]
+      ],
+      "pad": [
+        [
+          "Stick or D-pad",
+          "Move, jump, crouch"
+        ],
+        [
+          "A",
+          "Dash"
+        ],
+        [
+          "X, Y and B",
+          "Light, heavy, weapon"
+        ],
+        [
+          "RB and RT",
+          "Powers"
+        ],
+        [
+          "RB and RT together",
+          "Super"
+        ],
+        [
+          "LB",
+          "Guard"
+        ],
+        [
+          "LT",
+          "Throw"
+        ]
+      ],
       "modes": [
         "Story with five endings",
         "Versus the computer",
@@ -249,6 +372,7 @@
       "kind": "Side-scrolling platformer",
       "poster": "/art/zombie-kittens.webp",
       "posterAlt": "Nine zombie kittens prowling outside a leaking power plant at dusk",
+      "share": "/art/share/zombie-kittens.jpg",
       "controls": [
         [
           "WASD or arrows",
@@ -280,6 +404,70 @@
         ],
         [
           "E and Q",
+          "Swap kitten"
+        ]
+      ],
+      "touch": [
+        [
+          "Joystick",
+          "Run, climb, drop"
+        ],
+        [
+          "Green arrow",
+          "Jump, twice for double"
+        ],
+        [
+          "Claw marks",
+          "Scratch"
+        ],
+        [
+          "Flying paw",
+          "Dash"
+        ],
+        [
+          "Lightning bolt",
+          "Special power"
+        ],
+        [
+          "Sic",
+          "Send in the horde"
+        ],
+        [
+          "Portraits",
+          "Swap kitten"
+        ]
+      ],
+      "pad": [
+        [
+          "Stick",
+          "Run, climb, drop"
+        ],
+        [
+          "A",
+          "Jump, twice for double"
+        ],
+        [
+          "X and B",
+          "Scratch, bite"
+        ],
+        [
+          "Y",
+          "Hairball"
+        ],
+        [
+          "RT",
+          "Dash"
+        ],
+        [
+          "LT",
+          "Special power"
+        ],
+        [
+          "Click left stick",
+          "Send in the horde"
+        ],
+        [
+          "LB and RB",
           "Swap kitten"
         ]
       ],

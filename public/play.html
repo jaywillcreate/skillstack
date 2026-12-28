@@ -7,13 +7,17 @@
 <meta name="description" content="Play in your browser on Skillstack.">
 <meta name="theme-color" content="#EDE7F3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/art/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 <link rel="preload" href="/fonts/squada.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="playing">
-<header class="bar" id="bar"><a href="/" id="back">Back to the elevator</a><strong id="name"></strong><span class="ver-s" id="ver"></span><span class="fill" id="saved" role="status"></span><button class="btn line" id="restart" type="button">Restart</button><button class="btn" id="full" type="button">Full screen</button></header>
+<header class="bar" id="bar"><a href="/" id="back">Back<span> to the elevator</span></a><strong id="name"></strong><span class="ver-s" id="ver"></span><span class="fill" id="saved" role="status"></span><button class="btn line" id="keys" type="button" hidden>Controls</button><button class="btn line" id="restart" type="button">Restart</button><button class="btn" id="full" type="button">Full screen</button></header>
+<p class="turn" id="turn" hidden>Turn your phone sideways for a bigger picture. <button class="link" type="button">Got it</button></p>
 <main class="frame shut" id="frame">
   <div class="door l"><svg aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><div class="door r"><svg aria-hidden="true" preserveAspectRatio="none"><path/></svg></div>
+  <div class="load" id="load" role="status" hidden><span></span><div><i></i></div></div>
 </main>
 <noscript><p class="tile">Skillstack needs JavaScript to run its games. Turn it on in your browser settings, then reload.</p></noscript>
 <script type="module" src="/js/play.js"></script>

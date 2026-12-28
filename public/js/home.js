@@ -1,6 +1,9 @@
 import { calm, castOf, day, digits, el, loadCatalog, pin, pinned } from './catalog.js';
 import { wordPath } from './block.js';
-import { progress } from './saves.js';
+import { notNow, progress, wantsTicket } from './saves.js';
+import { controls } from './controls.js';
+import { takeTicket } from './ticket.js';
+import { installButton, isKept } from './app.js';
 
 const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
 const wait = ms => new Promise(r => setTimeout(r, ms)), svg = (t, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); return n; };
@@ -57,15 +60,16 @@ function about(f) {
   const box = $('about');
   if (f.vacant) return box.replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'Vacant'), el('p', {}, 'Nobody has moved in yet. The next game opens on this floor.')));
   const stats = progress(f), any = stats.some(s => s.n), lead = stats.find(s => s.of) || stats[0], rest = stats.filter(s => s !== lead), chosen = versionFor(f);
-  const tile = c => ({ class: 'tile ' + c });
+  const tile = c => ({ class: 'tile ' + c }), help = controls(f), offline = el('p', { class: 'kind', hidden: true }, 'Ready to play offline.');
+  isKept(f.id, chosen).then(y => { offline.hidden = !y; });
   box.replaceChildren(...[
-    el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.')),
+    el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.'), offline),
     el('div', tile('a2 c-pink'), any && lead ? [
       el('div', { class: 'num' }, digits(lead.n), lead.of && el('i', {}, '/' + lead.of)),
       lead.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: lead.of }, (_, i) => el('i', { class: i < lead.n ? 'on' : '' }))),
       el('p', { style: 'font-weight:750' }, lead.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.of ? `${s.n} of ${s.of}` : s.n.toLocaleString())))
     ] : [el('h2', {}, 'Your progress'), el('p', {}, 'Nothing here yet. Play once and your progress shows up on this tile.')]),
-    f.controls?.length && el('div', tile('a3'), el('h2', {}, 'Controls'), el('dl', { class: 'keys' }, f.controls.map(([k, d]) => [el('dt', {}, k), el('dd', {}, d)]))),
+    help && el('div', tile('a3'), el('h2', {}, 'Controls'), help),
     f.modes?.length && el('div', tile('a5'), el('h2', {}, 'Ways to play'), el('ul', { class: 'modes' }, f.modes.map(m => el('li', {}, m)))),
     el('div', tile('a6'), el('h2', {}, 'Versions'), el('p', { style: 'margin-bottom:14px;max-width:58ch' }, 'Liked it better before? Older versions stay playable, and your progress comes with you.'), f.versions.map(v => el('div', { class: 'ver' }, el('span', { class: 'sq' }, v.version), el('div', {}, v.notes, el('small', {}, day(v.date) + (v.version === f.live ? ', current version' : ''))),
       v.version === chosen ? el('span', { class: 'tag' }, 'You play this one') : el('button', { class: 'btn line', type: 'button', onclick: () => { pin(f, v.version); scene(f); about(f); $('about').querySelector('.tag')?.scrollIntoView({ block: 'nearest' }); } }, 'Use this version'))))
@@ -75,6 +79,16 @@ function directory() {
   $('rows').replaceChildren(...floors.filter(f => !f.vacant).reverse().map(f => el('button', { class: `tile fold row c-${color(f)}`, type: 'button', onclick: () => { $('lift').scrollIntoView(); ride(floors.indexOf(f)); } },
     el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, f.title), el('span', { class: 'kind' }, f.kind, el('br'), f.players || ''), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
 }
+/** One reminder at a time, only for progress that exists nowhere else. */
+function nudge() {
+  const g = floors.find(f => !f.vacant && wantsTicket(f)), box = $('nudge');
+  if (!g) return box.replaceChildren();
+  box.replaceChildren(el('div', { class: 'tile nudge' }, el('p', {}, el('b', {}, `Your ${g.title} progress is only in this browser.`), ' Take a ticket, a small file that brings it back if this browser is ever cleared.'),
+    el('button', { class: 'btn', type: 'button', onclick: () => { takeTicket(g); box.replaceChildren(el('p', { class: 'tile nudge' }, 'Ticket downloaded. Keep it somewhere safe. You can hand it in at the coat check.')); } }, 'Take a ticket'),
+    el('button', { class: 'link', type: 'button', onclick: () => { notNow(g); nudge(); } }, 'Not now')));
+}
+/** The floor in the address: /floor/sorahana, or the older /#sorahana. */
+const wanted = () => location.pathname.match(/^\/floor\/([a-z0-9-]+)/)?.[1] || location.hash.slice(1);
 async function ride(i, first) {
   if (busy) { queued = i; return; }
   if (i === at && !first) return;
@@ -85,7 +99,7 @@ async function ride(i, first) {
   at = i; panel(); point(i); scene(f); about(f); grow = 0; letters();
   if (!calm()) await wait(first ? 260 : 460);
   cab.classList.remove('shut'); stretch(0, 1, 760);
-  history.replaceState(null, '', f.vacant ? '/' : '#' + f.id);
+  if (!first || wanted() === f.id) history.replaceState(null, '', f.vacant ? '/' : '/floor/' + f.id);
   if (!calm()) await wait(420);
   busy = false;
   if (queued != null) { const q = queued; queued = null; ride(q); }
@@ -95,12 +109,13 @@ try {
   const games = await loadCatalog();
   floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'sky' }];
   dial(); directory();
-  const want = floors.findIndex(f => f.id && f.id === location.hash.slice(1));
+  nudge(); installButton($('install'));
+  const want = floors.findIndex(f => f.id && f.id === wanted());
   await ride(want < 0 ? 0 : want, true);
   new ResizeObserver(letters).observe(shaft);
   addEventListener('hashchange', () => { const i = floors.findIndex(f => f.id && f.id === location.hash.slice(1)); if (i >= 0) ride(i); });
   $('go').addEventListener('click', e => { if (!e.currentTarget.hasAttribute('href') || calm() || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const to = e.currentTarget.href; doorNumber(floors[at]); cab.classList.add('shut'); setTimeout(() => { location.href = to; }, 480); });
-  addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); about(floors[at]); } });
+  addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); about(floors[at]); nudge(); } });
 } catch (e) {
   console.error(e);
   $('about').replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'The elevator is stuck'), el('p', {}, 'The list of games did not load. Check your connection, then reload the page.')));

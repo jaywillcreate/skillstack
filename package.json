@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "description": "A game site shaped like an elevator. Every floor is another game.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "game": "node scripts/game.mjs",
     "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && node scripts/build.mjs",
     "test": "node --test test/*.test.mjs"
   }
 }

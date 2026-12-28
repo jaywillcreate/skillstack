@@ -75,12 +75,25 @@ Each change made there is one commit, and Vercel deploys it. Run `git pull` befo
 
 If you give a game a new save format, keep reading the old one.
 
+## What helps players
+
+- **Reminder.** After three visits with new progress, the home page suggests taking a ticket. "Not now" hides it for 14 days.
+- **Loading.** The play page shows how much of the game's first files have arrived, then opens the doors.
+- **Crashes.** If a game stops, players can try again or play another version. Progress is not touched.
+- **Offline.** Games up to 15 MB are kept on the device after the first play. Bigger ones need a connection. The limit is `BIG` in `public/sw.js`.
+- **Install.** The Install button appears where the browser supports it. On iPhone and iPad it shows the steps.
+- **Shared links.** `/floor/<id>` shows that game's own picture and text in chats and social posts.
+
+`npm run build` makes the floor pages and file lists. Vercel runs it on every deploy, and `npm run dev` makes them as needed, so you never have to. If you add a file to `public/js` that the home, play or coat check page uses, add it to the list at the top of `public/sw.js` too.
+
 ## Catalog
 
 `public/games/catalog.json` lists the games in floor order. Worth filling in for a new game:
 
 - `color`: `mint`, `lemon`, `violet`, `pink` or `sky`
-- `controls`, `modes`: the lists on the floor's tiles
+- `controls`, `touch`, `pad`, `modes`: the lists on the floor's tiles. `touch` and `pad` are the touch screen and gamepad controls.
+- `turn`: set to `true` to ask phone players to turn sideways. Leave it out if the game asks by itself.
+- `share`: a 1200 by 630 picture for shared links. Without it, `poster` is used.
 - `cast`: cut-out characters that stand in front of the big letters. Without it, `poster` fills the doorway.
 - `save.show`: which numbers from the save appear as progress. `as` is `number`, `count` (how many entries), `filled` (how many are not zero) or `sum`
 

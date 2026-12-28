@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { addVersion, setLive, safePath, compare, checkCatalog, print, CATALOG } from '../lib/catalog.mjs';
 import { workshop, signIn, signedIn } from '../lib/workshop.mjs';
+import { sharePage, startFiles } from '../lib/build.mjs';
 import { fsStore } from '../lib/store-fs.mjs';
 import { githubStore } from '../lib/store-github.mjs';
 
@@ -78,6 +79,30 @@ test('the online workshop is off until it is set up', async () => {
   for (const k of ['WORKSHOP_PASSWORD', 'GITHUB_TOKEN', 'GITHUB_REPO']) delete process.env[k];
   const { POST } = await import('../api/workshop.js');
   assert.equal((await POST(new Request('http://x/api/workshop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }))).status, 503);
+});
+
+test('loading lists what the first page asks for, and only that', () => {
+  const html = '<link rel="stylesheet" href="./s.css"><link rel="icon" href="i.png"><script src="js/a.js"></script><script src=\'https://cdn.example/x.js\'></script><!-- <script src="old.js"></script> --><script>1</script>';
+  const files = [['index.html', 9], ['s.css', 1], ['i.png', 2], ['js/a.js', 3], ['old.js', 4], ['late.js', 5]];
+  assert.deepEqual(startFiles(html, files), [['index.html', 9], ['s.css', 1], ['js/a.js', 3]]);
+});
+test('a shared floor shows its own game, safely', async () => {
+  const home = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  const page = sharePage(home, { id: 'demo', title: 'A "B" <C> $& D', line: 'Fun', poster: '/art/demo.webp' }, 'https://x.test');
+  assert.match(page, /<title>A &quot;B&quot; &lt;C&gt; \$&amp; D on Skillstack<\/title>/);
+  assert.match(page, /og:image" content="https:\/\/x\.test\/art\/demo\.webp"/);
+  assert.match(page, /og:url" content="https:\/\/x\.test\/floor\/demo"/);
+  assert.match(sharePage(home, null, 'https://x.test'), /art\/share\/skillstack\.jpg/);
+});
+test('the ticket reminder waits for real progress, and stops once it is safe', async () => {
+  globalThis.localStorage = new Store();
+  const s = await import('../public/js/saves.js'), g = { id: 'demo', save: { keys: ['demo'], show: [{ label: 'Level', key: 'demo', path: 'level', as: 'number' }] } };
+  const play = n => { for (let i = 0; i < n; i++) s.arriving(g, '1.0.0'); };
+  play(3); localStorage.setItem('demo', '{"level":0}'); assert.equal(s.wantsTicket(g), false);
+  localStorage.setItem('demo', '{"level":2}'); assert.equal(s.wantsTicket(g), true);
+  s.notNow(g); assert.equal(s.wantsTicket(g), false); assert.equal(s.wantsTicket(g, Date.now() + 15 * 864e5), true);
+  s.ticketTaken(g); play(3); assert.equal(s.wantsTicket(g, Date.now() + 15 * 864e5), false);
+  localStorage.setItem('demo', '{"level":3}'); assert.equal(s.wantsTicket(g, Date.now() + 15 * 864e5), true);
 });
 
 // A stand-in for the browser's storage, to test the save rules.
