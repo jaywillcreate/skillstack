@@ -693,8 +693,15 @@
           }
         ]
       },
-      "live": "1.1.0",
+      "live": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-28",
+          "notes": "Every level has a new toy to play with, the eight bosses have new looks and moves, and the menus are redrawn and fit phones held upright. Still the lighter download.",
+          "files": 121,
+          "bytes": 72864650
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-28",

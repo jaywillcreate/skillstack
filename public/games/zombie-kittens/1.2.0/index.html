@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zombie Kittens</title>
+<meta name="claude:search" content="A playable side-scrolling platform game in the browser, drawn in an inked comic zombie style. You lead a litter of nine zombie kittens, each with a special power, and scratch, bite, dash, slam and spew hairballs to turn wildlife, mutant pets and townspeople into a horde that fights for you. Opens with a twelve-scene animated origin story on 3D sets with an original score. Eight levels with bosses, jobs, golden fish, character dossiers, a rush mode and a coin shop. Keyboard or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,interactive-widget=overlays-content">
+<meta name="theme-color" content="#150a2e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Zombie Kittens">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1280" height="720" aria-label="Game view"></canvas>
+  <div id="hud" hidden></div>
+  <div id="touch" hidden></div>
+  <main id="ui"></main>
+  <div id="over"></div>
+</div>
+<noscript>This game needs JavaScript.</noscript>
+<script>window.EMBED = {}; window.PACKS = {"banner0":"menus","banner1":"menus","banner2":"menus","banner3":"menus","banner4":"menus","banner5":"menus","banner6":"menus","banner7":"menus","bdg_brain_freeze":"menus","bdg_brain_freeze_x":"menus","bdg_claw_nado":"menus","bdg_claw_nado_x":"menus","bdg_coin_hoarder":"menus","bdg_coin_hoarder_x":"menus","bdg_combo_king":"menus","bdg_combo_king_x":"menus","bdg_couch_crusher":"menus","bdg_couch_crusher_x":"menus","bdg_first_bite":"menus","bdg_first_bite_x":"menus","bdg_hairball_hero":"menus","bdg_hairball_hero_x":"menus","bdg_laser_focus":"menus","bdg_laser_focus_x":"menus","bdg_nine_lives":"menus","bdg_nine_lives_x":"menus","bdg_pack_leader":"menus","bdg_pack_leader_x":"menus","bdg_town_infected":"menus","bdg_town_infected_x":"menus","bdg_yarn_master":"menus","bdg_yarn_master_x":"menus","btn_bite":"menus","btn_close":"menus","btn_hairball":"menus","btn_home":"menus","btn_jump":"menus","btn_music_off":"menus","btn_music_on":"menus","btn_pause":"menus","btn_power":"menus","btn_scratch":"menus","btn_sound_off":"menus","btn_sound_on":"menus","coin":"menus","icon0":"menus","icon1":"menus","icon2":"menus","icon3":"menus","icon4":"menus","icon5":"menus","icon6":"menus","icon7":"menus","joy_base":"menus","joy_thumb":"menus","l0_fg":"level0","l0_mid":"level0","l0_props":"level0","l0_sky":"level0","l0_tiles":"level0","l1_fg":"level1","l1_mid":"level1","l1_props":"level1","l1_sky":"level1","l1_tiles":"level1","l2_fg":"level2","l2_mid":"level2","l2_props":"level2","l2_sky":"level2","l2_tiles":"level2","l3_fg":"level3","l3_mid":"level3","l3_props":"level3","l3_sky":"level3","l3_tiles":"level3","l4_fg":"level4","l4_mid":"level4","l4_props":"level4","l4_sky":"level4","l4_tiles":"level4","l5_fg":"level5","l5_mid":"level5","l5_props":"level5","l5_sky":"level5","l5_tiles":"level5","l6_fg":"level6","l6_mid":"level6","l6_props":"level6","l6_sky":"level6","l6_tiles":"level6","l7_fg":"level7","l7_mid":"level7","l7_props":"level7","l7_sky":"level7","l7_tiles":"level7","logo":"menus","map":"menus","menu":"menus","pop_cat_tastrophe":"menus","pop_claw_some":"menus","pop_combo_x10":"menus","pop_combo_x2":"menus","pop_combo_x5":"menus","pop_nice_swipe":"menus","pop_purrfect":"menus","pop_streak_broken":"menus","por_cece":"menus","por_finnie":"menus","por_gypsy":"menus","por_lola":"menus","por_moomoo":"menus","por_roscoe":"menus","por_tucker":"menus","por_winky":"menus","por_zoink":"menus","proj":"menus","rib_badges":"menus","rib_boss":"menus","rib_choose":"menus","rib_how":"menus","rib_map":"menus","rib_over":"menus","rib_paused":"menus","rib_rush":"menus","rib_settings":"menus","rib_shop":"menus","rib_win":"menus","slot_cece":"menus","slot_finnie":"menus","slot_gypsy":"menus","slot_lola":"menus","slot_moomoo":"menus","slot_roscoe":"menus","slot_tucker":"menus","slot_winky":"menus","slot_zoink":"menus","slotx_cece":"menus","slotx_finnie":"menus","slotx_gypsy":"menus","slotx_lola":"menus","slotx_moomoo":"menus","slotx_roscoe":"menus","slotx_tucker":"menus","slotx_winky":"menus","slotx_zoink":"menus","st_cage":"story","st_cageb":"story","st_ctrl":"story","st_ext":"story","st_gauge":"story","st_milk":"story","st_plantA":"story","st_room":"story","st_shelter":"story","st_town":"story","starb0":"menus","starb1":"menus","story6":"story","tick_life":"menus","up_claw":"menus","up_hair":"menus","up_horde":"menus","up_hp":"menus","up_magnet":"menus","up_power":"menus"};</script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script><script src="js/more.js"></script>
+<script src="js/story.js"></script><script src="js/three.min.js"></script><script src="js/live-data.js"></script><script src="js/facepen.js"></script><script src="js/faces.js"></script><script src="js/folk.js"></script><script src="js/boss.js"></script><script src="js/villains.js"></script><script src="js/power.js"></script>
+<script src="js/toys.js"></script><script src="js/icons.js"></script><script src="js/art.js"></script><script src="js/live.js"></script><script src="js/diorama.js"></script><script src="js/fluid.js"></script><script src="js/film.js"></script><script src="js/kit.js"></script><script src="js/world.js"></script><script src="js/worlds.js"></script><script src="js/dress.js"></script><script src="js/fight.js"></script><script src="js/ui.js"></script>
+</body>
+</html>
