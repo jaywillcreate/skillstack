@@ -96,6 +96,7 @@ If you give a game a new save format, keep reading the old one.
 
 - `color`: `mint`, `lemon`, `violet`, `pink` or `sky`
 - `controls`, `touch`, `pad`, `modes`: the lists on the floor's tiles. `touch` and `pad` are the touch screen and gamepad controls.
+- `warning`: what is in a game for adults, in one sentence. It adds a Mature label, and players must agree before the game loads. It does not check anyone's age.
 - `turn`: set to `true` to ask phone players to turn sideways. Leave it out if the game asks by itself.
 - `share`: a 1200 by 630 picture for shared links. Without it, `poster` is used.
 - `save.stamps`: milestones on the player card. Each has `name`, `how`, `key`, `path`, `as` and `at`, the number that earns it.

@@ -28,6 +28,18 @@ async function fetchStart(base, start, onBytes) {
   await Promise.all(Array.from({ length: 6 }, async () => { for (let f; (f = queue.shift());) await one(f[0]).catch(() => one(f[0])); })); // one more try each
 }
 
+/** Mature games say what is in them before anything loads. Asked once per visit, so the next person on a shared computer is asked too. */
+function warn(g) {
+  const key = 'skillstack.ok.' + g.id;
+  try { if (sessionStorage.getItem(key)) return; } catch { /* ask */ }
+  return new Promise(yes => {
+    for (const b of ['full', 'menu']) $(b).hidden = true;
+    const box = el('div', { class: 'crash', role: 'alertdialog', 'aria-labelledby': 'wt', 'aria-describedby': 'wd' }, el('span', { class: 'tag mature' }, 'Mature'), el('h2', { id: 'wt' }, 'Before you go in'), el('p', { id: 'wd' }, g.warning), el('p', {}, 'This game is meant for adults.'),
+      el('div', { class: 'acts' }, el('a', { class: 'btn', href: $('back').getAttribute('href') }, 'Take me back'), el('button', { class: 'btn line', type: 'button', onclick: () => { try { sessionStorage.setItem(key, 1); } catch { /* asked again next time */ } box.remove(); $('menu').hidden = false; $('full').hidden = !document.fullscreenEnabled; yes(); } }, 'I am an adult, let me in')));
+    frame.append(box); box.querySelector('a').focus();
+  });
+}
+
 /** Watches the game from outside. Calls `broke` for failures a player would notice, not for every stray error. */
 function watch(game, base, broke) {
   let seen = null, errors = [], done = false;
@@ -64,6 +76,7 @@ try {
 
     if (g.turn) { $('turn').hidden = false; $('turn').querySelector('button').onclick = () => { $('turn').hidden = true; }; }
 
+    if (g.warning) await warn(g);
     const game = el('iframe', { title: g.title, allow: 'fullscreen; gamepad; autoplay' });
     const load = $('load'), fill = load.querySelector('i'), says = load.querySelector('span');
     if (!navigator.onLine && !await isKept(g.id, v.version)) throw new Error('No connection, and this game is not kept on the device.');
