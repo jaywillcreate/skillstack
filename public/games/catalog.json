@@ -682,7 +682,7 @@
           {
             "src": "/art/cast/zombie-cece.webp",
             "x": 25.5,
-            "w": 26.0,
+            "w": 26,
             "y": 0
           },
           {
@@ -693,8 +693,15 @@
           }
         ]
       },
-      "live": "1.0.0",
+      "live": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-28",
+          "notes": "Uses far less data and memory. Looks and plays the same.",
+          "files": 107,
+          "bytes": 72128861
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-27",
