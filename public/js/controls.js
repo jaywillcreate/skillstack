@@ -15,7 +15,7 @@ export function controls(g) {
 }
 /** A small window over the page. Closes with Escape, its button, or a click outside. */
 export function sheet(title, ...body) {
-  const d = el('dialog', { class: 'sheet', 'aria-label': title, onclose: () => d.remove(), onclick: e => { if (e.target === d) d.close(); } }, el('div', {}, el('h2', {}, title), body, el('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Close')));
+  const d = el('dialog', { class: 'sheet', 'aria-label': title, onclose: () => d.remove(), onclick: e => { if (e.target === d) d.close(); } }, el('div', {}, el('h2', {}, title), body, el('button', { class: 'btn done', type: 'button', onclick: () => d.close() }, 'Close')));
   document.body.append(d); d.showModal();
   return d;
 }

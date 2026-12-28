@@ -179,6 +179,48 @@
             "path": "st.combo",
             "as": "number"
           }
+        ],
+        "stamps": [
+          {
+            "name": "First fire out",
+            "how": "Heal one world",
+            "key": "frost-seven-v1",
+            "path": "cleared",
+            "as": "count",
+            "at": 1
+          },
+          {
+            "name": "World healer",
+            "how": "Heal all six worlds",
+            "key": "frost-seven-v1",
+            "path": "cleared",
+            "as": "count",
+            "at": 6
+          },
+          {
+            "name": "Search party",
+            "how": "Rescue all ten penguins",
+            "key": "frost-seven-v1",
+            "path": "rescued",
+            "as": "count",
+            "at": 10
+          },
+          {
+            "name": "Quick flippers",
+            "how": "Land a 20-hit combo",
+            "key": "frost-seven-v1",
+            "path": "st.combo",
+            "as": "number",
+            "at": 20
+          },
+          {
+            "name": "Six in a row",
+            "how": "Finish the boss rush",
+            "key": "frost-seven-v1",
+            "path": "st.rush",
+            "as": "number",
+            "at": 1
+          }
         ]
       },
       "live": "1.0.0",
@@ -352,6 +394,48 @@
             "path": "run",
             "as": "number"
           }
+        ],
+        "stamps": [
+          {
+            "name": "First ending",
+            "how": "Finish one story",
+            "key": "sorahana.clear",
+            "path": "",
+            "as": "count",
+            "at": 1
+          },
+          {
+            "name": "Last firework",
+            "how": "Finish all five stories",
+            "key": "sorahana.clear",
+            "path": "",
+            "as": "count",
+            "at": 5
+          },
+          {
+            "name": "Chain reaction",
+            "how": "Land a 10-hit combo",
+            "key": "sorahana.rec",
+            "path": "combo",
+            "as": "number",
+            "at": 10
+          },
+          {
+            "name": "Still standing",
+            "how": "Beat three gauntlet rivals",
+            "key": "sorahana.rec",
+            "path": "runN",
+            "as": "number",
+            "at": 3
+          },
+          {
+            "name": "Student",
+            "how": "Clear a combo trial",
+            "key": "sorahana.rec",
+            "path": "tr",
+            "as": "count",
+            "at": 1
+          }
         ]
       },
       "live": "1.0.0",
@@ -503,6 +587,48 @@
             "key": "zombie-kittens-1",
             "path": "rush",
             "as": "number"
+          }
+        ],
+        "stamps": [
+          {
+            "name": "First bite",
+            "how": "Clear one level",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "filled",
+            "at": 1
+          },
+          {
+            "name": "Whole town",
+            "how": "Clear all eight levels",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "filled",
+            "at": 8
+          },
+          {
+            "name": "Star litter",
+            "how": "Collect 12 stars",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "sum",
+            "at": 12
+          },
+          {
+            "name": "Full pack",
+            "how": "Collect all 24 stars",
+            "key": "zombie-kittens-1",
+            "path": "stars",
+            "as": "sum",
+            "at": 24
+          },
+          {
+            "name": "Horde maker",
+            "how": "Infect 20 in one rush",
+            "key": "zombie-kittens-1",
+            "path": "rush",
+            "as": "number",
+            "at": 20
           }
         ]
       },

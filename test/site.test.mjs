@@ -105,6 +105,23 @@ test('the ticket reminder waits for real progress, and stops once it is safe', a
   localStorage.setItem('demo', '{"level":3}'); assert.equal(s.wantsTicket(g, Date.now() + 15 * 864e5), true);
 });
 
+test('news shows what came out since the last visit, and never to new players', async () => {
+  globalThis.localStorage = new Store();
+  const s = await import('../public/js/saves.js'), v = n => ({ version: n, notes: n }), g = { id: 'demo', live: '1.2.0', versions: [v('2.0.0'), v('1.2.0'), v('1.1.0'), v('1.0.0')], save: { keys: ['demo'] } };
+  assert.deepEqual(s.news(g), []);
+  s.arriving(g, '1.0.0'); assert.deepEqual(s.news(g).map(x => x.version), ['1.2.0', '1.1.0']);
+  s.arriving(g, '1.2.0'); assert.deepEqual(s.news(g), []);
+  assert.deepEqual(s.news({ ...g, live: '1.0.0' }), []);
+});
+test('stamps follow the save, and the last game played comes first', async () => {
+  globalThis.localStorage = new Store();
+  const s = await import('../public/js/saves.js'), g = { id: 'demo', save: { keys: ['demo'], stamps: [{ name: 'A', how: 'a', key: 'demo', path: 'stars', as: 'filled', at: 2 }] } }, h = { id: 'other' };
+  assert.equal(s.stamps(g)[0].got, false); assert.equal(s.lastPlayed([g, h]), null);
+  localStorage.setItem('demo', '{"stars":[1,0,3,1]}'); assert.deepEqual(s.stamps(g)[0], { name: 'A', how: 'a', n: 2, at: 2, got: true });
+  s.arriving(h, '1.0.0'); assert.equal(s.lastPlayed([g, h]), h);
+  const c = cat(); c.games[0].save.stamps = [{ name: 'A', how: 'a', key: 'nope', as: 'count', at: 1 }]; assert.equal(checkCatalog(c).length, 1);
+});
+
 // A stand-in for the browser's storage, to test the save rules.
 class Store { m = new Map(); getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
 test('progress numbers follow the catalog', async () => {

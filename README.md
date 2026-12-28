@@ -80,6 +80,10 @@ If you give a game a new save format, keep reading the old one.
 - **Reminder.** After three visits with new progress, the home page suggests taking a ticket. "Not now" hides it for 14 days.
 - **Loading.** The play page shows how much of the game's first files have arrived, then opens the doors.
 - **Crashes.** If a game stops, players can try again or play another version. Progress is not touched.
+- **Continue.** The home page opens on the game a player used last, with a Continue button.
+- **News.** After an update, returning players see the notes of every version they missed. So write notes for players.
+- **Menu.** One button while playing. It pauses the game by taking its focus, so a new game should pause when its window gets a `blur` event.
+- **Player card.** `/card` shows progress and stamps in every game.
 - **Offline.** Games up to 15 MB are kept on the device after the first play. Bigger ones need a connection. The limit is `BIG` in `public/sw.js`.
 - **Install.** The Install button appears where the browser supports it. On iPhone and iPad it shows the steps.
 - **Shared links.** `/floor/<id>` shows that game's own picture and text in chats and social posts.
@@ -94,6 +98,7 @@ If you give a game a new save format, keep reading the old one.
 - `controls`, `touch`, `pad`, `modes`: the lists on the floor's tiles. `touch` and `pad` are the touch screen and gamepad controls.
 - `turn`: set to `true` to ask phone players to turn sideways. Leave it out if the game asks by itself.
 - `share`: a 1200 by 630 picture for shared links. Without it, `poster` is used.
+- `save.stamps`: milestones on the player card. Each has `name`, `how`, `key`, `path`, `as` and `at`, the number that earns it.
 - `cast`: cut-out characters that stand in front of the big letters. Without it, `poster` fills the doorway.
 - `save.show`: which numbers from the save appear as progress. `as` is `number`, `count` (how many entries), `filled` (how many are not zero) or `sum`
 

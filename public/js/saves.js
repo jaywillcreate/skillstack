@@ -45,6 +45,7 @@ export function arriving(g, version) {
   if (last && last !== version) keepCopy(g, last, `Before moving to version ${version}`);
   write('last.' + g.id, version);
   write('plays.' + g.id, read('plays.' + g.id, 0) + 1);
+  write('seen.' + g.id, Date.now());
   navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear progress when space runs low
 }
 export function ticket(g) {
@@ -78,11 +79,23 @@ export function handIn(games, text) {
 }
 /** The numbers worth showing, following the `save.show` list in the catalog. */
 export function progress(g) {
-  return (g.save?.show || []).map(s => {
-    let v; try { v = JSON.parse(localStorage.getItem(s.key)); } catch { v = null; }
-    for (const p of (s.path || '').split('.').filter(Boolean)) v = v?.[p];
-    const list = v && typeof v === 'object' ? Object.values(v) : [];
-    const n = s.as === 'count' ? list.length : s.as === 'filled' ? list.filter(Boolean).length : s.as === 'sum' ? list.reduce((a, b) => a + (Number(b) || 0), 0) : Number(v) || 0;
-    return { label: s.label, n, of: s.of || null };
-  });
+  return (g.save?.show || []).map(s => ({ label: s.label, n: amount(s), of: s.of || null }));
+}
+/** Reads one number out of a save. */
+function amount(s) {
+  let v; try { v = JSON.parse(localStorage.getItem(s.key)); } catch { v = null; }
+  for (const p of (s.path || '').split('.').filter(Boolean)) v = v?.[p];
+  const list = v && typeof v === 'object' ? Object.values(v) : [];
+  return s.as === 'count' ? list.length : s.as === 'filled' ? list.filter(Boolean).length : s.as === 'sum' ? list.reduce((a, b) => a + (Number(b) || 0), 0) : Number(v) || 0;
+}
+/** Milestones from the catalog. They are worked out from the save each time, so they always match it. */
+export const stamps = g => (g.save?.stamps || []).map(s => ({ name: s.name, how: s.how, n: Math.min(amount(s), s.at), at: s.at, got: amount(s) >= s.at }));
+/** The number that says the most about a game: the first one with an end to reach. */
+export const lead = g => { const all = progress(g); return all.find(s => s.of) || all[0] || null; };
+export const started = g => progress(g).some(s => s.n > 0);
+export const lastPlayed = games => games.map(g => [read('seen.' + g.id, lastVersion(g) ? 1 : 0), g]).filter(x => x[0]).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+/** Versions that came out since this player last opened the game, newest first. Empty for new players, and after going back to an older version. */
+export function news(g) {
+  const last = g.versions.findIndex(v => v.version === lastVersion(g)), live = g.versions.findIndex(v => v.version === g.live);
+  return last > live && live >= 0 ? g.versions.slice(live, last) : [];
 }

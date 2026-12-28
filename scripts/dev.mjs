@@ -10,7 +10,7 @@ import { fsStore } from '../lib/store-fs.mjs';
 import { fileList, sharePage } from '../lib/build.mjs';
 
 const root = resolve(process.env.SKILLSTACK_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..')), pub = join(root, 'public');
-const port = Number(process.env.PORT) || 4173, store = fsStore(root), PAGES = ['/play', '/coat-check', '/workshop'];
+const port = Number(process.env.PORT) || 4173, store = fsStore(root), PAGES = ['/play', '/coat-check', '/card', '/workshop'];
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary', '.txt': 'text/plain; charset=utf-8' };
 const json = (res, status, body) => res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(body));
 

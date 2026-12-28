@@ -1,6 +1,7 @@
 import { el, loadCatalog, pinned } from './catalog.js';
 import { wordPath } from './block.js';
-import { arriving, learn } from './saves.js';
+import { arriving, current, learn } from './saves.js';
+import { takeTicket } from './ticket.js';
 import { controls, sheet } from './controls.js';
 import { isKept, keepOffline } from './app.js';
 
@@ -10,7 +11,7 @@ const again = () => location.reload();
 function oops(title, text, ...more) {
   frame.classList.remove('shut');
   frame.replaceChildren(el('div', { class: 'oops' }, el('h1', { style: 'font-size:64px' }, title), el('p', {}, text), el('div', { class: 'acts' }, more, el('a', { class: 'btn', href: $('back').getAttribute('href') }, 'Back to the elevator'))));
-  for (const b of ['restart', 'full', 'keys']) $(b).hidden = true;
+  for (const b of ['full', 'menu']) $(b).hidden = true;
 }
 
 /** Fetches what the game starts with, counting bytes. The browser keeps the files, so the game then opens from them. */
@@ -61,8 +62,6 @@ try {
     frame.style.setProperty('--next', `var(--${color})`);
     for (const s of frame.querySelectorAll('.door svg')) { s.setAttribute('viewBox', '0 0 100 160'); s.firstElementChild.setAttribute('d', wordPath(String(g.floor), 100, 160)); }
 
-    const help = controls(g); // sets the first tab; made fresh each time it opens
-    $('keys').hidden = !help; $('keys').onclick = () => sheet('Controls', controls(g)).addEventListener('close', () => game.focus());
     if (g.turn) { $('turn').hidden = false; $('turn').querySelector('button').onclick = () => { $('turn').hidden = true; }; }
 
     const game = el('iframe', { title: g.title, allow: 'fullscreen; gamepad; autoplay' });
@@ -99,9 +98,20 @@ try {
 
     // The game writes its save, the browser tells this page. A new save key is remembered, so games never have to register.
     let t; addEventListener('storage', e => { if (!e.key || !e.url || !new URL(e.url).pathname.startsWith(base)) return; learn(g, e.key); $('saved').textContent = 'Progress saved'; clearTimeout(t); t = setTimeout(() => { $('saved').textContent = 'Progress saves by itself'; }, 2500); });
-    $('restart').onclick = again;
+    const full = () => frame.requestFullscreen().then(() => game.focus(), () => {});
     if (!document.fullscreenEnabled) $('full').hidden = true;
-    $('full').onclick = () => frame.requestFullscreen().then(() => game.focus(), () => {});
+    $('full').onclick = full;
+    $('menu').onclick = () => {
+      const btn = (label, onclick, cls = 'btn line') => el('button', { class: cls, type: 'button', onclick }, label), help = controls(g);
+      const save = current(g) && btn('Take a ticket', () => { if (takeTicket(g)) save.textContent = 'Ticket downloaded'; });
+      const d = sheet(g.title, el('div', { class: 'menu' }, document.fullscreenEnabled && btn('Full screen', () => { d.close(); full(); }), save, btn('Restart', again), el('a', { class: 'btn line', href: $('back').getAttribute('href') }, 'Leave')), help && [el('h3', {}, 'Controls'), help]);
+      const keep = d.querySelector('.done'); keep.textContent = 'Back to the game'; keep.focus();
+      d.addEventListener('close', () => { if (!document.fullscreenElement) game.focus(); });
+      // Games pause themselves when they lose focus. Some phones never move the focus, so say it outright.
+      // Asked again while the menu is open, because games refuse to pause during a countdown.
+      const hold = () => { try { game.contentWindow.dispatchEvent(new Event('blur')); } catch { /* still loading */ } }, every = setInterval(hold, 300);
+      hold(); d.addEventListener('close', () => clearInterval(every));
+    };
   }
 } catch (e) {
   console.error(e);

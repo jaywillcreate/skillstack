@@ -19,6 +19,10 @@
     {
       "source": "/workshop",
       "destination": "/workshop.html"
+    },
+    {
+      "source": "/card",
+      "destination": "/card.html"
     }
   ],
   "headers": [
@@ -49,7 +53,7 @@
       ]
     },
     {
-      "source": "/(play|coat-check|workshop|floor/[a-z0-9-]+)",
+      "source": "/(play|coat-check|card|workshop|floor/[a-z0-9-]+)",
       "headers": [
         {
           "key": "Content-Security-Policy",

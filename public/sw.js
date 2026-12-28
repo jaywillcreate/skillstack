@@ -1,7 +1,7 @@
 // Keeps Skillstack opening without a connection. Pages always come from the network when there is one, so updates arrive as before.
 // A game's files never change within a version, so a kept game is served from the device.
-const SHELL = 'shell-1', BIG = 15e6;
-const PAGES = ['/', '/play', '/coat-check'], BASICS = [...PAGES, '/css/site.css', '/favicon.svg', '/fonts/squada.woff2', '/fonts/atkinson.woff2', '/games/catalog.json', '/manifest.webmanifest', ...['app', 'block', 'catalog', 'coat-check', 'controls', 'home', 'play', 'saves', 'ticket'].map(n => `/js/${n}.js`)];
+const SHELL = 'shell-2', BIG = 15e6;
+const PAGES = ['/', '/play', '/coat-check', '/card'], BASICS = [...PAGES, '/css/site.css', '/favicon.svg', '/fonts/squada.woff2', '/fonts/atkinson.woff2', '/games/catalog.json', '/manifest.webmanifest', ...['app', 'block', 'card', 'catalog', 'coat-check', 'controls', 'home', 'play', 'saves', 'ticket'].map(n => `/js/${n}.js`)];
 const good = r => r && r.ok && !r.redirected && r.type === 'basic' && r.status === 200;
 const inGame = p => p.match(/^\/games\/([^/]+)\/(\d+\.\d+\.\d+)\//);
 

@@ -1,6 +1,6 @@
 import { calm, castOf, day, digits, el, loadCatalog, pin, pinned } from './catalog.js';
 import { wordPath } from './block.js';
-import { notNow, progress, wantsTicket } from './saves.js';
+import { lastPlayed, lead, news, notNow, progress, started, wantsTicket } from './saves.js';
 import { controls } from './controls.js';
 import { takeTicket } from './ticket.js';
 import { installButton, isKept } from './app.js';
@@ -36,10 +36,12 @@ function scene(f) {
   else box.replaceChildren();
   const go = $('go');
   if (f.vacant) { go.removeAttribute('href'); go.className = 'go off'; go.textContent = 'Opening one day'; }
-  else { const p = pinned(f); go.href = playUrl(f); go.className = 'go'; go.replaceChildren('Play ' + f.title, ...(p ? [el('small', {}, `Version ${p}, your choice`)] : [])); }
+  else { const p = pinned(f); go.href = playUrl(f); go.className = 'go'; const s = started(f) && lead(f), note = p ? `Version ${p}, your choice` : s && s.n ? `${s.label}: ${s.n.toLocaleString()}${s.of ? ` of ${s.of}` : ''}` : ''; go.replaceChildren((started(f) ? 'Continue ' : 'Play ') + f.title, ...(note ? [el('small', {}, note)] : [])); }
 }
+/** An update is only news to someone who gets it, so not to players who chose another version. */
+const fresh = f => !f.vacant && !pinned(f) && news(f).length > 0;
 function panel() {
-  $('floors').replaceChildren(...[...floors].reverse().map(f => el('button', { class: 'fl c-' + color(f), type: 'button', 'aria-pressed': String(f === floors[at]), 'aria-label': `Floor ${f.floor}, ${f.title}`, onclick: () => ride(floors.indexOf(f)) }, el('b', {}, digits(f.floor)), el('span', {}, f.title))));
+  $('floors').replaceChildren(...[...floors].reverse().map(f => el('button', { class: 'fl c-' + color(f), type: 'button', 'aria-pressed': String(f === floors[at]), 'aria-label': `Floor ${f.floor}, ${f.title}${fresh(f) ? ', updated' : ''}`, onclick: () => ride(floors.indexOf(f)) }, el('b', {}, digits(f.floor)), el('span', {}, f.title), fresh(f) && el('i', { class: 'tag' }, 'New'))));
   // Bring the lit button into view inside its own panel. scrollIntoView would move the whole page.
   const box = $('floors'), b = box.querySelector('[aria-pressed=true]').getBoundingClientRect(), r = box.getBoundingClientRect();
   if (b.top < r.top || b.bottom > r.bottom) box.scrollTop += b.top - r.top - (r.height - b.height) / 2;
@@ -59,20 +61,21 @@ function about(f) {
   document.title = f.vacant ? 'Skillstack: every floor is another game' : `${f.title} on Skillstack`;
   const box = $('about');
   if (f.vacant) return box.replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'Vacant'), el('p', {}, 'Nobody has moved in yet. The next game opens on this floor.')));
-  const stats = progress(f), any = stats.some(s => s.n), lead = stats.find(s => s.of) || stats[0], rest = stats.filter(s => s !== lead), chosen = versionFor(f);
+  const stats = progress(f), any = stats.some(s => s.n), main = stats.find(s => s.of) || stats[0], rest = stats.filter(s => s !== main), chosen = versionFor(f);
   const tile = c => ({ class: 'tile ' + c }), help = controls(f), offline = el('p', { class: 'kind', hidden: true }, 'Ready to play offline.');
   isKept(f.id, chosen).then(y => { offline.hidden = !y; });
   box.replaceChildren(...[
+    fresh(f) && el('div', tile('news'), el('h2', {}, 'New since you last played'), news(f).map(v => el('div', { class: 'stat' }, el('span', {}, v.notes), el('b', {}, `Version ${v.version}`))), el('p', {}, 'Your progress carries over.')),
     el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.'), offline),
-    el('div', tile('a2 c-pink'), any && lead ? [
-      el('div', { class: 'num' }, digits(lead.n), lead.of && el('i', {}, '/' + lead.of)),
-      lead.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: lead.of }, (_, i) => el('i', { class: i < lead.n ? 'on' : '' }))),
-      el('p', { style: 'font-weight:750' }, lead.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.of ? `${s.n} of ${s.of}` : s.n.toLocaleString())))
+    el('div', tile('a2 c-pink'), any && main ? [
+      el('div', { class: 'num' }, digits(main.n), main.of && el('i', {}, '/' + main.of)),
+      main.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: main.of }, (_, i) => el('i', { class: i < main.n ? 'on' : '' }))),
+      el('p', { style: 'font-weight:750' }, main.label), rest.map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.of ? `${s.n} of ${s.of}` : s.n.toLocaleString()))), el('a', { class: 'more', href: '/card' }, 'See your player card')
     ] : [el('h2', {}, 'Your progress'), el('p', {}, 'Nothing here yet. Play once and your progress shows up on this tile.')]),
     help && el('div', tile('a3'), el('h2', {}, 'Controls'), help),
     f.modes?.length && el('div', tile('a5'), el('h2', {}, 'Ways to play'), el('ul', { class: 'modes' }, f.modes.map(m => el('li', {}, m)))),
     el('div', tile('a6'), el('h2', {}, 'Versions'), el('p', { style: 'margin-bottom:14px;max-width:58ch' }, 'Liked it better before? Older versions stay playable, and your progress comes with you.'), f.versions.map(v => el('div', { class: 'ver' }, el('span', { class: 'sq' }, v.version), el('div', {}, v.notes, el('small', {}, day(v.date) + (v.version === f.live ? ', current version' : ''))),
-      v.version === chosen ? el('span', { class: 'tag' }, 'You play this one') : el('button', { class: 'btn line', type: 'button', onclick: () => { pin(f, v.version); scene(f); about(f); $('about').querySelector('.tag')?.scrollIntoView({ block: 'nearest' }); } }, 'Use this version'))))
+      v.version === chosen ? el('span', { class: 'tag' }, 'You play this one') : el('button', { class: 'btn line', type: 'button', onclick: () => { pin(f, v.version); scene(f); panel(); about(f); $('about').querySelector('.tag')?.scrollIntoView({ block: 'nearest' }); } }, 'Use this version'))))
   ].filter(Boolean));
 }
 function directory() {
@@ -111,11 +114,12 @@ try {
   dial(); directory();
   nudge(); installButton($('install'));
   const want = floors.findIndex(f => f.id && f.id === wanted());
-  await ride(want < 0 ? 0 : want, true);
+  const back = lastPlayed(games); // no floor asked for: open where this player left off
+  await ride(want >= 0 ? want : back ? floors.indexOf(back) : 0, true);
   new ResizeObserver(letters).observe(shaft);
   addEventListener('hashchange', () => { const i = floors.findIndex(f => f.id && f.id === location.hash.slice(1)); if (i >= 0) ride(i); });
   $('go').addEventListener('click', e => { if (!e.currentTarget.hasAttribute('href') || calm() || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const to = e.currentTarget.href; doorNumber(floors[at]); cab.classList.add('shut'); setTimeout(() => { location.href = to; }, 480); });
-  addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); about(floors[at]); nudge(); } });
+  addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); scene(floors[at]); panel(); about(floors[at]); nudge(); } });
 } catch (e) {
   console.error(e);
   $('about').replaceChildren(el('div', { class: 'tile a1' }, el('h1', {}, 'The elevator is stuck'), el('p', {}, 'The list of games did not load. Check your connection, then reload the page.')));
