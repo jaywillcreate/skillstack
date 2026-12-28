@@ -66,7 +66,7 @@ function about(f) {
   isKept(f.id, chosen).then(y => { offline.hidden = !y; });
   box.replaceChildren(...[
     fresh(f) && el('div', tile('news'), el('h2', {}, 'New since you last played'), news(f).map(v => el('div', { class: 'stat' }, el('span', {}, v.notes), el('b', {}, `Version ${v.version}`))), el('p', {}, 'Your progress carries over.')),
-    el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.'), offline),
+    el('div', tile('a1'), el('h1', {}, f.title), el('p', {}, f.line), el('p', { class: 'kind' }, [f.kind, f.players].filter(Boolean).join('. ') + '.'), f.warning && el('p', { class: 'content' }, el('span', { class: 'tag mature' }, 'Mature'), f.warning), offline),
     el('div', tile('a2 c-pink'), any && main ? [
       el('div', { class: 'num' }, digits(main.n), main.of && el('i', {}, '/' + main.of)),
       main.of && el('div', { class: 'bars', 'aria-hidden': 'true' }, Array.from({ length: main.of }, (_, i) => el('i', { class: i < main.n ? 'on' : '' }))),
@@ -80,7 +80,7 @@ function about(f) {
 }
 function directory() {
   $('rows').replaceChildren(...floors.filter(f => !f.vacant).reverse().map(f => el('button', { class: `tile fold row c-${color(f)}`, type: 'button', onclick: () => { $('lift').scrollIntoView(); ride(floors.indexOf(f)); } },
-    el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, f.title), el('span', { class: 'kind' }, f.kind, el('br'), f.players || ''), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
+    el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, f.title), el('span', { class: 'kind' }, f.kind, el('br'), f.players || '', f.warning && [el('br'), 'Mature']), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
 }
 /** One reminder at a time, only for progress that exists nowhere else. */
 function nudge() {
