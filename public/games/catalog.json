@@ -773,10 +773,10 @@
         ]
       ],
       "modes": [
-        "Eleven areas of a dark mall",
+        "Twelve areas of a dark mall, with a carousel",
         "Five survivors, each with a skill",
         "Fifteen kinds of undead staff",
-        "Twelve tapes and nine time cards to find",
+        "Thirteen tapes and nine time cards to find",
         "Three endings"
       ],
       "save": {
@@ -793,7 +793,7 @@
             "key": "g9rec",
             "path": "areas",
             "as": "number",
-            "of": 11
+            "of": 12
           },
           {
             "label": "Survivors together",
@@ -807,7 +807,7 @@
             "key": "g9rec",
             "path": "tapes",
             "as": "number",
-            "of": 12
+            "of": 13
           },
           {
             "label": "Staff put down",
@@ -819,7 +819,7 @@
         "stamps": [
           {
             "name": "Window shopper",
-            "how": "Explore all 11 areas",
+            "how": "Explore 11 areas",
             "key": "g9rec",
             "path": "areas",
             "as": "number",
@@ -835,7 +835,7 @@
           },
           {
             "name": "Press play",
-            "how": "Find all 12 tapes in one night",
+            "how": "Find 12 tapes in one night",
             "key": "g9rec",
             "path": "tapes",
             "as": "number",
@@ -859,8 +859,15 @@
           }
         ]
       },
-      "live": "1.1.0",
+      "live": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-29",
+          "notes": "A new place to explore: the Moonlight Carousel, behind the pharmacy and the staff door, with a thirteenth tape to find. The survivors and the staff look better up close, and more of the mall moves by itself. Your saved shift carries over.",
+          "files": 213,
+          "bytes": 163743272
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-29",
