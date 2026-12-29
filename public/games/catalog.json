@@ -724,32 +724,28 @@
       "line": "Five people locked in a mall on a December night in 1987, and a staff that never clocked out.",
       "kind": "Survival horror",
       "poster": "/art/late-shift.webp",
-      "posterAlt": "A survivor with a torch facing a dark mall atrium with a lit Christmas tree and two market stalls",
+      "posterAlt": "The five survivors of The Late Shift: Marcus, Chloe, Dave, Maya and Elena",
       "focus": "50% 50%",
       "controls": [
         [
           "WASD",
-          "Move, Shift to run"
+          "Move, you run by yourself"
         ],
         [
           "Mouse",
-          "Look and aim"
+          "Look"
         ],
         [
-          "Left click",
-          "Attack"
+          "Space or click",
+          "Hit, take, open"
+        ],
+        [
+          "Shift",
+          "Shove, dodge"
         ],
         [
           "Right click",
           "Aim"
-        ],
-        [
-          "Space",
-          "Dodge"
-        ],
-        [
-          "E",
-          "Use, open, search"
         ],
         [
           "Q and R",
@@ -760,8 +756,20 @@
           "Sneak, torch"
         ],
         [
+          "T",
+          "Walk to the next job"
+        ],
+        [
+          "X",
+          "Choose a weapon"
+        ],
+        [
           "Tab and M",
           "Bag, map"
+        ],
+        [
+          "Hold H",
+          "See every key"
         ]
       ],
       "modes": [
@@ -851,8 +859,15 @@
           }
         ]
       },
-      "live": "1.0.0",
+      "live": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-29",
+          "notes": "Easier controls: one button hits, takes and opens, and the game can walk you to the next job. Prefer the old way? Choose Classic in the game's settings. Hands now grip every tool, the building breaks when you hit it, and there is much more to see and hear. Your saved shift carries over.",
+          "files": 208,
+          "bytes": 167483057
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-28",
@@ -870,32 +885,32 @@
         "cast": [
           {
             "src": "/art/cast/late-marcus.webp",
-            "x": 0,
-            "w": 29,
+            "x": -4,
+            "w": 35,
             "y": 0
           },
           {
             "src": "/art/cast/late-elena.webp",
-            "x": 73,
-            "w": 26,
+            "x": 72,
+            "w": 31.5,
             "y": 0
           },
           {
             "src": "/art/cast/late-chloe.webp",
-            "x": 17.5,
-            "w": 25.5,
+            "x": 17,
+            "w": 29.5,
             "y": 0
           },
           {
             "src": "/art/cast/late-maya.webp",
-            "x": 55,
-            "w": 28.5,
+            "x": 53.5,
+            "w": 31,
             "y": 0
           },
           {
             "src": "/art/cast/late-dave.webp",
-            "x": 33.5,
-            "w": 32,
+            "x": 31.5,
+            "w": 34.5,
             "y": 0
           }
         ]
@@ -910,38 +925,42 @@
           "Look"
         ],
         [
-          "Hit and Aim",
-          "Attack, aim"
+          "Hit",
+          "Hit, take, open"
         ],
         [
-          "Dodge and Sneak",
-          "Dodge, sneak"
+          "Dodge",
+          "Shove, dodge"
         ],
         [
-          "Load and Throw",
-          "Reload, throw"
+          "Heal",
+          "Use a bandage"
         ],
         [
-          "Heal and Torch",
-          "Heal, torch"
+          "Go there",
+          "Walk to the next job"
         ],
         [
-          "Bag",
-          "Items and map"
+          "Torch and Bag",
+          "Light, items and map"
         ]
       ],
       "pad": [
         [
           "Left stick",
-          "Move, click to run"
+          "Move, click to walk to the next job"
         ],
         [
           "Right stick",
-          "Look"
+          "Look, click to sneak"
         ],
         [
-          "RT and LT",
-          "Attack, aim"
+          "X or RT",
+          "Hit, take, open"
+        ],
+        [
+          "LT",
+          "Aim"
         ],
         [
           "A",
@@ -949,15 +968,19 @@
         ],
         [
           "B",
-          "Dodge"
+          "Shove, dodge"
         ],
         [
-          "X and Y",
-          "Reload, heal"
+          "Y",
+          "Heal"
         ],
         [
-          "LB and RB",
-          "Throw, sneak"
+          "LB",
+          "Throw"
+        ],
+        [
+          "RB",
+          "Choose a weapon"
         ],
         [
           "D-pad",
