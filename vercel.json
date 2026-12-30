@@ -71,6 +71,19 @@
       ]
     },
     {
+      "source": "/games/:game/:version(\\d+\\.\\d+\\.\\d+)/(.*)\\.br",
+      "headers": [
+        {
+          "key": "Content-Encoding",
+          "value": "br"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    },
+    {
       "source": "/games/catalog.json",
       "headers": [
         {

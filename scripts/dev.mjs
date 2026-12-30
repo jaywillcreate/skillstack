@@ -37,7 +37,8 @@ createServer(async (req, res) => {
     let file = resolve(pub, '.' + (PAGES.includes(path) ? path + '.html' : path.endsWith('/') ? path + 'index.html' : path));
     let s = file.startsWith(pub + sep) ? await stat(file).catch(() => null) : null, status = 200;
     if (!s?.isFile()) { file = join(pub, '404.html'); s = await stat(file); status = 404; }
-    res.writeHead(status, { 'content-type': TYPE[extname(file).toLowerCase()] || 'application/octet-stream', 'content-length': s.size, 'cache-control': status === 200 && /^\/games\/[^/]+\/\d+\.\d+\.\d+\//.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache' });
+    // A .br file is stored packed and the browser unpacks it (vercel.json says the same for the live site).
+    res.writeHead(status, { 'content-type': TYPE[extname(file).toLowerCase()] || 'application/octet-stream', ...(extname(file) === '.br' && { 'content-encoding': 'br' }), 'content-length': s.size, 'cache-control': status === 200 && /^\/games\/[^/]+\/\d+\.\d+\.\d+\//.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache' });
     if (req.method === 'HEAD') return res.end();
     createReadStream(file).pipe(res);
   } catch (e) { console.error(e); if (!res.headersSent) json(res, 500, { error: 'The local site hit a problem.' }); else res.end(); }
