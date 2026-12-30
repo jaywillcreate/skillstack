@@ -237,45 +237,105 @@
     {
       "id": "sorahana",
       "title": "Sorahana",
-      "line": "Five fighters, five sparks of one last firework, and a duel for the color each of them lost.",
+      "line": "Fifteen fighters, sparks of one last firework, and a duel for the color each of them lost.",
       "kind": "Fighting",
       "players": "One or two players",
       "color": "lemon",
       "poster": "/art/sorahana.webp",
-      "posterAlt": "Five anime fighters lined up at a red shrine gate in blossom season",
+      "posterAlt": "Sorahana fighters lined up at a red shrine gate in blossom season",
       "share": "/art/share/sorahana.jpg",
       "cast": {
-        "ratio": 1.445,
+        "ratio": 2.118,
         "cast": [
           {
+            "src": "/art/cast/sorahana-safiya.webp",
+            "x": 8.3,
+            "w": 12.3,
+            "y": 16.8
+          },
+          {
             "src": "/art/cast/sorahana-nagi.webp",
-            "x": 85.4,
-            "w": 14.6,
-            "y": 8.5
+            "x": 18.6,
+            "w": 11.2,
+            "y": 16.8
           },
           {
             "src": "/art/cast/sorahana-bonta.webp",
-            "x": 67.5,
-            "w": 30.8,
-            "y": 5.9
+            "x": 20.8,
+            "w": 21.2,
+            "y": 15.9
           },
           {
             "src": "/art/cast/sorahana-amara.webp",
-            "x": 44.6,
-            "w": 27.5,
-            "y": 5.5
+            "x": 38,
+            "w": 19,
+            "y": 16.7
           },
           {
-            "src": "/art/cast/sorahana-hibari.webp",
-            "x": 16.9,
-            "w": 20.1,
-            "y": 2.6
+            "src": "/art/cast/sorahana-zenmai.webp",
+            "x": 55.4,
+            "w": 8.8,
+            "y": 16.9
+          },
+          {
+            "src": "/art/cast/sorahana-soan.webp",
+            "x": 63.4,
+            "w": 10,
+            "y": 15.7
+          },
+          {
+            "src": "/art/cast/sorahana-orie.webp",
+            "x": 68.3,
+            "w": 16.9,
+            "y": 16.6
+          },
+          {
+            "src": "/art/cast/sorahana-setsuna.webp",
+            "x": 88.3,
+            "w": 11.7,
+            "y": 7.8
+          },
+          {
+            "src": "/art/cast/sorahana-otowa.webp",
+            "x": 0,
+            "w": 17.3,
+            "y": -0.4
+          },
+          {
+            "src": "/art/cast/sorahana-mamezo.webp",
+            "x": 10.2,
+            "w": 16.3,
+            "y": 0.3
           },
           {
             "src": "/art/cast/sorahana-ume.webp",
-            "x": 28.9,
-            "w": 26.2,
+            "x": 20.2,
+            "w": 15.1,
             "y": 0
+          },
+          {
+            "src": "/art/cast/sorahana-hibari.webp",
+            "x": 37.4,
+            "w": 11.6,
+            "y": 0
+          },
+          {
+            "src": "/art/cast/sorahana-nanami.webp",
+            "x": 50.3,
+            "w": 12,
+            "y": 0
+          },
+          {
+            "src": "/art/cast/sorahana-ranju.webp",
+            "x": 54.2,
+            "w": 29.2,
+            "y": -0.3
+          },
+          {
+            "src": "/art/cast/sorahana-futa.webp",
+            "x": 78.1,
+            "w": 14.3,
+            "y": 1.4
           }
         ]
       },
@@ -290,11 +350,15 @@
         ],
         [
           "U and I",
-          "Powers"
+          "Powers, more with a direction"
         ],
         [
           "O",
           "Super"
+        ],
+        [
+          "Shift",
+          "Dash"
         ],
         [
           "Space",
@@ -346,10 +410,10 @@
         ],
         [
           "RB and RT",
-          "Powers"
+          "Powers, more with a direction"
         ],
         [
-          "RB and RT together",
+          "Click a stick",
           "Super"
         ],
         [
@@ -362,17 +426,18 @@
         ]
       ],
       "modes": [
-        "Story with five endings",
-        "Versus the computer",
-        "Two players on one keyboard",
-        "Gauntlet: one life bar, endless rivals",
+        "Story with fifteen endings",
+        "Fifteen stages, by day, golden hour or night",
+        "Versus the computer, or two players on one keyboard",
+        "Tournament, gauntlet and a daily challenge",
         "Combo trials and training"
       ],
       "save": {
         "keys": [
           "sorahana.opt",
           "sorahana.rec",
-          "sorahana.clear"
+          "sorahana.clear",
+          "sorahana.prof"
         ],
         "show": [
           {
@@ -380,7 +445,7 @@
             "key": "sorahana.clear",
             "path": "",
             "as": "count",
-            "of": 5
+            "of": 15
           },
           {
             "label": "Longest combo",
@@ -392,6 +457,12 @@
             "label": "Best gauntlet score",
             "key": "sorahana.rec",
             "path": "run",
+            "as": "number"
+          },
+          {
+            "label": "Tournaments won",
+            "key": "sorahana.prof",
+            "path": "tour",
             "as": "number"
           }
         ],
@@ -406,7 +477,7 @@
           },
           {
             "name": "Last firework",
-            "how": "Finish all five stories",
+            "how": "Finish five stories",
             "key": "sorahana.clear",
             "path": "",
             "as": "count",
@@ -438,8 +509,15 @@
           }
         ]
       },
-      "live": "1.0.0",
+      "live": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-29",
+          "notes": "Ten new fighters join the first five, and there are now fifteen stages to fight on, by day, golden hour or night. Every fighter has seven powers. New: a tournament, a daily challenge, achievements and a music box. Your records and finished stories carry over.",
+          "files": 103,
+          "bytes": 7300884
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-26",
