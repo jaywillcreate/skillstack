@@ -509,8 +509,15 @@
           }
         ]
       },
-      "live": "1.1.0",
+      "live": "1.1.1",
       "versions": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-30",
+          "notes": "A new illustrated title logo that moves, with falling petals and lightning. Everything else plays the same, and your progress carries over.",
+          "files": 108,
+          "bytes": 7933139
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-29",
