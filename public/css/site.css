@@ -145,3 +145,10 @@ input[type=text],input[type=password],textarea{width:100%;min-height:50px;border
 @media(max-width:960px){.bar .ver-s,.bar .fill{display:none}.bar strong{margin-right:auto}}
 #cards .ticket header{gap:14px;padding:0 20px}#cards .ticket header .sq{font-size:84px}#cards .ticket header h2{font-size:34px}#cards .ticket header .peek{width:118px;height:84px;flex:none;margin-right:12px}
 .tag.mature{background:var(--ink);color:#fff;justify-self:start;font-style:normal;padding:4px 10px;display:inline-block}.content{margin-top:12px}.content .tag{margin-right:10px}
+
+/* each game's own logo, in the directory and on the player card */
+.logo{display:block;width:auto;height:auto;max-width:100%}
+.row{height:152px}.row .logo{max-height:134px}.row .peek{height:140px}
+#cards .ticket header{height:158px}#cards .ticket header .logo{max-height:138px}#cards .ticket header .peek{height:104px;width:136px}
+@media(max-width:640px){.row{height:auto}.row .logo{max-height:104px}}
+@media(max-width:640px){#cards .ticket header{height:140px;padding:0 16px;gap:12px}#cards .ticket header .sq{font-size:60px}#cards .ticket header .logo{max-height:122px}#cards .ticket header .peek{width:104px;height:80px;margin-right:0}}

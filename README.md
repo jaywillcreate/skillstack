@@ -100,6 +100,7 @@ If you give a game a new save format, keep reading the old one.
 - `turn`: set to `true` to ask phone players to turn sideways. Leave it out if the game asks by itself.
 - `share`: a 1200 by 630 picture for shared links. Without it, `poster` is used.
 - `save.stamps`: milestones on the player card. Each has `name`, `how`, `key`, `path`, `as` and `at`, the number that earns it.
+- `logo`: the game's own logo on a clear background, for the directory and the player card. Without it, the title is written out.
 - `cast`: cut-out characters that stand in front of the big letters. Without it, `poster` fills the doorway.
 - `save.show`: which numbers from the save appear as progress. `as` is `number`, `count` (how many entries), `filled` (how many are not zero) or `sum`
 

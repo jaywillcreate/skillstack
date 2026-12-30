@@ -9,6 +9,7 @@
       "color": "mint",
       "poster": "/art/waddle-legends.webp",
       "posterAlt": "A snowy harbour village under green northern lights, with seven penguin heroes",
+      "logo": "/art/logo/waddle-legends.webp",
       "share": "/art/share/waddle-legends.jpg",
       "cast": {
         "ratio": 2.35,
@@ -243,6 +244,7 @@
       "color": "lemon",
       "poster": "/art/sorahana.webp",
       "posterAlt": "Sorahana fighters lined up at a red shrine gate in blossom season",
+      "logo": "/art/logo/sorahana.webp",
       "share": "/art/share/sorahana.jpg",
       "cast": {
         "ratio": 2.118,
@@ -541,6 +543,7 @@
       "kind": "Side-scrolling platformer",
       "poster": "/art/zombie-kittens.webp",
       "posterAlt": "Nine zombie kittens prowling outside a leaking power plant at dusk",
+      "logo": "/art/logo/zombie-kittens.webp",
       "share": "/art/share/zombie-kittens.jpg",
       "controls": [
         [
@@ -810,6 +813,7 @@
       "kind": "Survival horror",
       "poster": "/art/late-shift.webp",
       "posterAlt": "The five survivors of The Late Shift: Marcus, Chloe, Dave, Maya and Elena",
+      "logo": "/art/logo/late-shift.webp",
       "focus": "50% 50%",
       "controls": [
         [

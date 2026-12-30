@@ -1,4 +1,4 @@
-import { calm, castOf, day, digits, el, loadCatalog, pin, pinned } from './catalog.js';
+import { calm, castOf, day, digits, el, loadCatalog, nameOf, pin, pinned } from './catalog.js';
 import { wordPath } from './block.js';
 import { lastPlayed, lead, news, notNow, progress, started, wantsTicket } from './saves.js';
 import { controls } from './controls.js';
@@ -80,7 +80,7 @@ function about(f) {
 }
 function directory() {
   $('rows').replaceChildren(...floors.filter(f => !f.vacant).reverse().map(f => el('button', { class: `tile fold row c-${color(f)}`, type: 'button', onclick: () => { $('lift').scrollIntoView(); ride(floors.indexOf(f)); } },
-    el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, f.title), el('span', { class: 'kind' }, f.kind, el('br'), f.players || '', f.warning && [el('br'), 'Mature']), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
+    el('span', { class: 'sq' }, digits(f.floor)), el('h3', {}, nameOf(f)), el('span', { class: 'kind' }, f.kind, el('br'), f.players || '', f.warning && [el('br'), 'Mature']), el('span', { class: 'peek' }, castOf(f)), el('span', { class: 'btn' }, 'Visit'))));
 }
 /** One reminder at a time, only for progress that exists nowhere else. */
 function nudge() {

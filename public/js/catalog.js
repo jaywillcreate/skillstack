@@ -30,3 +30,5 @@ export function digits(n) {
   return s;
 }
 export const castOf = (g, cls = '') => g.cast && el('span', { class: 'cast ' + cls, style: `--r:${g.cast.ratio}` }, g.cast.cast.map((c, i) => el('img', { src: c.src, alt: '', style: `left:${c.x}%;width:${c.w}%;bottom:${c.y}%;--i:${i}` })));
+/** A game's own logo, or its name in plain letters when it has none. */
+export const nameOf = g => g.logo ? el('img', { class: 'logo', src: g.logo, alt: g.title }) : g.title;

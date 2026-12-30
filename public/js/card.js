@@ -1,4 +1,4 @@
-import { castOf, digits, el, loadCatalog, pinned } from './catalog.js';
+import { castOf, digits, el, loadCatalog, nameOf, pinned } from './catalog.js';
 import { progress, stamps, started } from './saves.js';
 import './app.js';
 
@@ -12,7 +12,7 @@ function draw() {
   $('cards').replaceChildren(...games.map(g => {
     const color = COLORS.includes(g.color) ? g.color : COLORS[(g.floor - 1) % 4], on = started(g), p = pinned(g), list = stamps(g);
     return el('section', { class: `tile ticket fold c-${color}`, 'aria-label': g.title },
-      el('header', {}, el('span', { class: 'sq' }, digits(g.floor)), el('h2', {}, g.title), el('span', { class: 'peek' }, castOf(g))),
+      el('header', {}, el('span', { class: 'sq' }, digits(g.floor)), el('h2', {}, nameOf(g)), el('span', { class: 'peek' }, castOf(g))),
       el('div', { class: 'in' },
         on ? progress(g).map(s => el('div', { class: 'stat' }, el('span', {}, s.label), el('b', {}, s.of ? `${s.n} of ${s.of}` : s.n.toLocaleString()))) : el('p', {}, 'Not started yet.'),
         list.length > 0 && el('div', { class: 'stamps', role: 'list' }, list.map((s, i) => el('div', { class: 'stamp' + (s.got ? ' got' : ''), role: 'listitem', style: `--tilt:${TILT[i % TILT.length]}deg` }, el('span', {}, s.got ? [tick(), el('b', { class: 'sr' }, 'Collected')] : s.at > 1 ? `${s.n}/${s.at}` : ''), s.name, el('small', {}, s.how)))),
