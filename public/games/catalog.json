@@ -1088,6 +1088,271 @@
         ]
       ],
       "turn": true
+    },
+    {
+      "id": "wasteland-overdrive",
+      "title": "Wasteland Overdrive",
+      "line": "Twelve armored cars, ten roads through what is left of the world, and one finish line.",
+      "kind": "Combat racing",
+      "poster": "/art/wasteland-overdrive.webp",
+      "posterAlt": "Six drivers of Wasteland Overdrive behind three of their armored cars: Skitch, Kage, Roxy, Baron Vane, Freya and Ziggy",
+      "focus": "50% 45%",
+      "controls": [
+        [
+          "WASD or arrows",
+          "Drive"
+        ],
+        [
+          "Space",
+          "Drift"
+        ],
+        [
+          "Shift",
+          "Boost"
+        ],
+        [
+          "E",
+          "Signature power"
+        ],
+        [
+          "Q",
+          "Look behind"
+        ],
+        [
+          "C",
+          "Change the camera"
+        ],
+        [
+          "R",
+          "Back on the road"
+        ],
+        [
+          "Esc or P",
+          "Pause"
+        ]
+      ],
+      "modes": [
+        "The road, a campaign of ten stages",
+        "Single races against eleven rivals",
+        "Time trials",
+        "Twelve drivers, each with a car and a signature power",
+        "A garage for tuning and an archive of stories"
+      ],
+      "save": {
+        "keys": [
+          "wo.save",
+          "wo.opt",
+          "wo.ghost"
+        ],
+        "show": [
+          {
+            "label": "Races driven",
+            "key": "wo.save",
+            "path": "races",
+            "as": "number"
+          },
+          {
+            "label": "Races won",
+            "key": "wo.save",
+            "path": "first",
+            "as": "number"
+          },
+          {
+            "label": "Lap records set",
+            "key": "wo.save",
+            "path": "best",
+            "as": "count",
+            "of": 10
+          },
+          {
+            "label": "Drivers who hold the Key",
+            "key": "wo.save",
+            "path": "wins",
+            "as": "count",
+            "of": 12
+          }
+        ],
+        "stamps": [
+          {
+            "name": "Lights out",
+            "how": "Finish a race",
+            "key": "wo.save",
+            "path": "races",
+            "as": "number",
+            "at": 1
+          },
+          {
+            "name": "First across",
+            "how": "Win a race",
+            "key": "wo.save",
+            "path": "first",
+            "as": "number",
+            "at": 1
+          },
+          {
+            "name": "Road hardened",
+            "how": "Finish 10 races",
+            "key": "wo.save",
+            "path": "races",
+            "as": "number",
+            "at": 10
+          },
+          {
+            "name": "Every road timed",
+            "how": "Set a time trial lap on all ten roads",
+            "key": "wo.save",
+            "path": "best",
+            "as": "count",
+            "at": 10
+          },
+          {
+            "name": "The Key",
+            "how": "Win the ten-stage road",
+            "key": "wo.save",
+            "path": "wins",
+            "as": "count",
+            "at": 1
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-30",
+          "notes": "First version on Skillstack",
+          "files": 291,
+          "bytes": 45543489
+        }
+      ],
+      "players": "One player",
+      "color": "violet",
+      "logo": "/art/logo/wasteland-overdrive.webp",
+      "share": "/art/share/wasteland-overdrive.jpg",
+      "turn": true,
+      "touch": [
+        [
+          "Left and right",
+          "Steer, the car drives by itself"
+        ],
+        [
+          "Brake",
+          "Slow down"
+        ],
+        [
+          "Drift",
+          "Slide through a corner"
+        ],
+        [
+          "Boost",
+          "Go faster"
+        ],
+        [
+          "Power button",
+          "Signature power"
+        ],
+        [
+          "Pause",
+          "Pause"
+        ]
+      ],
+      "pad": [
+        [
+          "Left stick",
+          "Steer"
+        ],
+        [
+          "RT",
+          "Drive"
+        ],
+        [
+          "LT",
+          "Brake"
+        ],
+        [
+          "A",
+          "Boost"
+        ],
+        [
+          "B or RB",
+          "Drift"
+        ],
+        [
+          "X",
+          "Signature power"
+        ],
+        [
+          "Y",
+          "Change the camera"
+        ],
+        [
+          "LB",
+          "Look behind"
+        ],
+        [
+          "Menu",
+          "Pause"
+        ]
+      ],
+      "cast": {
+        "ratio": 2.251,
+        "cast": [
+          {
+            "src": "/art/cast/wasteland-kage.webp",
+            "x": 19.6,
+            "w": 15.3,
+            "y": 17.2
+          },
+          {
+            "src": "/art/cast/wasteland-freya.webp",
+            "x": 64.7,
+            "w": 16.4,
+            "y": 17.2
+          },
+          {
+            "src": "/art/cast/wasteland-skitch.webp",
+            "x": 3.6,
+            "w": 18.3,
+            "y": 13.8
+          },
+          {
+            "src": "/art/cast/wasteland-ziggy.webp",
+            "x": 78.0,
+            "w": 21.2,
+            "y": 12.1
+          },
+          {
+            "src": "/art/cast/wasteland-baron.webp",
+            "x": 46.2,
+            "w": 26.5,
+            "y": 14.7
+          },
+          {
+            "src": "/art/cast/wasteland-roxy.webp",
+            "x": 33.5,
+            "w": 16.7,
+            "y": 13.8
+          },
+          {
+            "src": "/art/cast/wasteland-car-ziggy.webp",
+            "x": 66.4,
+            "w": 33.6,
+            "y": 2.6
+          },
+          {
+            "src": "/art/cast/wasteland-car-skitch.webp",
+            "x": 0.0,
+            "w": 37.8,
+            "y": 3.4
+          },
+          {
+            "src": "/art/cast/wasteland-car-roxy.webp",
+            "x": 30.3,
+            "w": 42.3,
+            "y": 0.0
+          }
+        ]
+      }
     }
   ]
 }
