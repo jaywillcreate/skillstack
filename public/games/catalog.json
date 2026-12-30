@@ -809,10 +809,10 @@
     {
       "id": "late-shift",
       "title": "The Late Shift",
-      "line": "Five people locked in a mall on a December night in 1987, and a staff that never clocked out.",
+      "line": "Seven people locked in a mall on a December night in 1987, and a staff that never clocked out.",
       "kind": "Survival horror",
       "poster": "/art/late-shift.webp",
-      "posterAlt": "The five survivors of The Late Shift: Marcus, Chloe, Dave, Maya and Elena",
+      "posterAlt": "The survivors of The Late Shift: Marcus, Chloe, Dave, Maya, June, Nico and Elena, with a dead mall Santa and Hoppy the rabbit behind them",
       "logo": "/art/logo/late-shift.webp",
       "focus": "50% 50%",
       "controls": [
@@ -862,10 +862,10 @@
         ]
       ],
       "modes": [
-        "Twelve areas of a dark mall, with a carousel",
-        "Five survivors, each with a skill",
-        "Fifteen kinds of undead staff",
-        "Thirteen tapes and nine time cards to find",
+        "Fourteen areas of a dark mall, down to the train platform",
+        "Seven survivors, each with a skill",
+        "Twenty kinds of undead staff",
+        "Fifteen tapes and nine time cards to find",
         "Three endings"
       ],
       "save": {
@@ -882,21 +882,21 @@
             "key": "g9rec",
             "path": "areas",
             "as": "number",
-            "of": 12
+            "of": 14
           },
           {
             "label": "Survivors together",
             "key": "g9rec",
             "path": "crew",
             "as": "number",
-            "of": 5
+            "of": 7
           },
           {
             "label": "Tapes found",
             "key": "g9rec",
             "path": "tapes",
             "as": "number",
-            "of": 13
+            "of": 15
           },
           {
             "label": "Staff put down",
@@ -916,7 +916,7 @@
           },
           {
             "name": "Full van",
-            "how": "Get all five survivors together",
+            "how": "Get five survivors together",
             "key": "g9rec",
             "path": "crew",
             "as": "number",
@@ -948,7 +948,7 @@
           }
         ]
       },
-      "live": "1.2.0",
+      "live": "1.3.0",
       "versions": [
         {
           "version": "1.3.0",
@@ -984,37 +984,61 @@
       "share": "/art/share/late-shift.jpg",
       "warning": "Graphic gore, dead bodies, sudden noises and flashing light.",
       "cast": {
-        "ratio": 2.35,
+        "ratio": 2.56,
         "cast": [
           {
-            "src": "/art/cast/late-marcus.webp",
-            "x": -4,
-            "w": 35,
-            "y": 0
+            "src": "/art/cast/late-bunny.webp",
+            "x": 0.3,
+            "w": 27.8,
+            "y": 0.0
           },
           {
-            "src": "/art/cast/late-elena.webp",
-            "x": 72,
-            "w": 31.5,
-            "y": 0
-          },
-          {
-            "src": "/art/cast/late-chloe.webp",
-            "x": 17,
-            "w": 29.5,
-            "y": 0
+            "src": "/art/cast/late-santa.webp",
+            "x": 64.3,
+            "w": 35.4,
+            "y": 0.0
           },
           {
             "src": "/art/cast/late-maya.webp",
-            "x": 53.5,
-            "w": 31,
-            "y": 0
+            "x": 21.2,
+            "w": 26.4,
+            "y": 0.0
+          },
+          {
+            "src": "/art/cast/late-june.webp",
+            "x": 40.5,
+            "w": 23.7,
+            "y": 0.0
+          },
+          {
+            "src": "/art/cast/late-nico.webp",
+            "x": 55.8,
+            "w": 27.1,
+            "y": 0.0
+          },
+          {
+            "src": "/art/cast/late-elena.webp",
+            "x": 64.5,
+            "w": 27.2,
+            "y": 0.0
+          },
+          {
+            "src": "/art/cast/late-marcus.webp",
+            "x": 10.2,
+            "w": 28.4,
+            "y": 0.0
+          },
+          {
+            "src": "/art/cast/late-chloe.webp",
+            "x": 30.2,
+            "w": 24.3,
+            "y": 0.0
           },
           {
             "src": "/art/cast/late-dave.webp",
-            "x": 31.5,
-            "w": 34.5,
-            "y": 0
+            "x": 46.0,
+            "w": 29.2,
+            "y": 0.0
           }
         ]
       },
@@ -1324,7 +1348,7 @@
           },
           {
             "src": "/art/cast/wasteland-ziggy.webp",
-            "x": 78.0,
+            "x": 78,
             "w": 21.2,
             "y": 12.1
           },
@@ -1348,7 +1372,7 @@
           },
           {
             "src": "/art/cast/wasteland-car-skitch.webp",
-            "x": 0.0,
+            "x": 0,
             "w": 37.8,
             "y": 3.4
           },
@@ -1356,7 +1380,7 @@
             "src": "/art/cast/wasteland-car-roxy.webp",
             "x": 30.3,
             "w": 42.3,
-            "y": 0.0
+            "y": 0
           }
         ]
       }
