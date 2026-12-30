@@ -951,6 +951,13 @@
       "live": "1.2.0",
       "versions": [
         {
+          "version": "1.3.0",
+          "date": "2026-12-30",
+          "notes": "Two new survivors, June and Nico, two new areas and five new kinds of staff. Everyone looks better up close, and people speak out loud. The mall now loads as you reach it, so a shift starts with a much smaller download. Your saved shift carries over.",
+          "files": 258,
+          "bytes": 130908342
+        },
+        {
           "version": "1.2.0",
           "date": "2026-12-29",
           "notes": "A new place to explore: the Moonlight Carousel, behind the pharmacy and the staff door, with a thirteenth tape to find. The survivors and the staff look better up close, and more of the mall moves by itself. Your saved shift carries over.",
