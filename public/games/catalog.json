@@ -511,8 +511,15 @@
           }
         ]
       },
-      "live": "1.1.1",
+      "live": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-31",
+          "notes": "A new look for every menu: the logo leads the title screen, the choices are easier to read, and every menu now shares one style. The fighters, stages and moves are the same, and your progress carries over.",
+          "files": 109,
+          "bytes": 7951689
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-30",
@@ -990,55 +997,55 @@
             "src": "/art/cast/late-bunny.webp",
             "x": 0.3,
             "w": 27.8,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-santa.webp",
             "x": 64.3,
             "w": 35.4,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-maya.webp",
             "x": 21.2,
             "w": 26.4,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-june.webp",
             "x": 40.5,
             "w": 23.7,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-nico.webp",
             "x": 55.8,
             "w": 27.1,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-elena.webp",
             "x": 64.5,
             "w": 27.2,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-marcus.webp",
             "x": 10.2,
             "w": 28.4,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-chloe.webp",
             "x": 30.2,
             "w": 24.3,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/late-dave.webp",
-            "x": 46.0,
+            "x": 46,
             "w": 29.2,
-            "y": 0.0
+            "y": 0
           }
         ]
       },

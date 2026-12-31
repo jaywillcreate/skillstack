@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorahana: Duel of the Last Firework</title>
+<meta name="claude:search" content="An anime-style one-on-one fighting game played in the browser. Fifteen fighters, each with seven special moves, a secret art and a signature weapon, duel across fifteen 3D stages from a sky shrine and a neon arcade to a volcano forge, a train roof, a paper world and a star gate, by day, golden hour or night. Story mode with fifteen endings, versus the computer, two players on one keyboard, an endless gauntlet, combo trials, training with hitboxes, fighter files, records and key settings. Bright cel-shaded 3D, in the spirit of arcade versus fighters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui2.css">
+<link rel="stylesheet" href="ui3.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="gl" aria-label="Fight view"></canvas>
+    <div id="hud" hidden>
+      <div class="side p1"><div class="pic"></div><div class="nm"><b></b><i></i></div><div class="hp"><u class="gh"></u><u class="rd"></u><u class="fl"></u></div><div class="pips"></div></div>
+      <div class="mid"><div id="clock">60</div><div id="sky"><u class="a"></u><u class="b"></u><em></em></div><div id="skyl">SKY</div></div>
+      <div class="side p2"><div class="pic"></div><div class="nm"><b></b><i></i></div><div class="hp"><u class="gh"></u><u class="rd"></u><u class="fl"></u></div><div class="pips"></div></div>
+      <div class="combo p1"><b></b><span></span><i></i></div><div class="combo p2"><b></b><span></span><i></i></div>
+      <div class="note p1"></div><div class="note p2"></div>
+      <div class="low p1"><div class="tr"><s></s><s></s><s></s><b></b></div><div class="pw"></div><div class="spark"><s></s><s></s><s></s><em>SPARK</em></div></div>
+      <div class="low p2"><div class="tr"><s></s><s></s><s></s><b></b></div><div class="pw"></div><div class="spark"><s></s><s></s><s></s><em>SPARK</em></div></div>
+    </div>
+    <div id="nums"></div>
+    <div id="prompt" hidden><b></b><span></span><div><u></u><u></u></div></div>
+    <div id="lab" hidden></div>
+    <div id="trial" hidden></div>
+    <div id="cut" hidden><div class="band"><img alt=""><div><b></b><i></i></div></div></div>
+    <div id="call" hidden><b></b><i></i></div>
+    <div id="ui"></div>
+    <div id="door"><i></i><i></i></div>
+    <div id="load"><img src="img/logo.webp" width="960" height="550" alt="Sorahana, The Sky Blossom"><p>Lighting the fuse</p><div><u></u></div></div>
+  </main>
+  <div id="pad" hidden>
+    <div id="dp" aria-label="Move"><u></u></div>
+    <div id="bt"></div>
+  </div>
+  <p id="turn">Turn your phone sideways for a bigger fight.</p>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="js/bodies.js"></script>
+<script src="js/bodies2.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/toon.js"></script>
+<script src="js/fighters.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/cast2.js"></script>
+<script src="js/moves.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/anim2.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fx2.js"></script>
+<script src="js/stages2.js"></script>
+<script src="js/stages4.js"></script>
+<script src="js/stages3.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/audio2.js"></script>
+<script src="js/story.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/view.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/ui2.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
