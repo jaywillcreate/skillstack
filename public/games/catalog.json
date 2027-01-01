@@ -651,10 +651,10 @@
         ]
       ],
       "modes": [
-        "Eight levels, each with a boss",
+        "Eight levels, each with an Alpha and a boss",
         "A twelve-scene animated origin story",
         "Nine kittens, each with a special power",
-        "Arcade rush mode",
+        "Arcade rush, and Midnight Madness with endless waves",
         "One-on-one fights, alone or with a friend",
         "Badges, and upgrades from the Claw Mart"
       ],
@@ -681,6 +681,12 @@
             "label": "Best rush, infected",
             "key": "zombie-kittens-1",
             "path": "rush",
+            "as": "number"
+          },
+          {
+            "label": "Best midnight wave",
+            "key": "zombie-kittens-1",
+            "path": "night",
             "as": "number"
           }
         ],
@@ -788,8 +794,15 @@
           }
         ]
       },
-      "live": "1.2.0",
+      "live": "1.3.0",
       "versions": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-31",
+          "notes": "The biggest update yet. Pick mutations that stack as you play, outrun a slime tide, face an Alpha in every level, and call a nine-kitten stampede. New moves too: wall slides, super jumps and more claw swings. Plus Midnight Madness, an endless mode. Your progress carries over.",
+          "files": 123,
+          "bytes": 72993309
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-28",
