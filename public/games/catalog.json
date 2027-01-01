@@ -1162,6 +1162,14 @@
           "Boost"
         ],
         [
+          "F or left mouse button",
+          "Fire the guns"
+        ],
+        [
+          "G or right mouse button",
+          "Drop a trap"
+        ],
+        [
           "E",
           "Signature power"
         ],
@@ -1190,7 +1198,7 @@
         "The road, a campaign of ten stages",
         "Single races against eleven rivals",
         "Time trials",
-        "Twelve drivers, each with a car and a signature power",
+        "Twelve drivers, each with a car, guns, a trap and a signature power",
         "A garage for tuning and an archive of stories",
         "Trick chains that pay out scrap"
       ],
@@ -1271,8 +1279,15 @@
           }
         ]
       },
-      "live": "1.1.1",
+      "live": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2027-01-01",
+          "notes": "Every car is rebuilt from the ground up, and now they fight back. Each has its own guns and a trap to drop behind it, plus saws that swing out when you boost. The roads have new scenery. Your garage and records carry over.",
+          "files": 333,
+          "bytes": 57848471
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-31",
@@ -1318,6 +1333,14 @@
           "Go faster"
         ],
         [
+          "Gun button",
+          "Fire, or let the guns fire by themselves"
+        ],
+        [
+          "Drop button",
+          "Leave a trap behind you"
+        ],
+        [
           "Power button",
           "Signature power"
         ],
@@ -1353,10 +1376,18 @@
         ],
         [
           "Y",
-          "Change the camera"
+          "Drop a trap"
         ],
         [
           "LB",
+          "Fire the guns"
+        ],
+        [
+          "D-pad up",
+          "Change the camera"
+        ],
+        [
+          "Click the right stick",
           "Look behind"
         ],
         [
@@ -1369,61 +1400,61 @@
         ]
       ],
       "cast": {
-        "ratio": 2.251,
+        "ratio": 2.211,
         "cast": [
           {
             "src": "/art/cast/wasteland-kage.webp",
-            "x": 18.8,
-            "w": 16.9,
+            "x": 18.0,
+            "w": 17.9,
             "y": 17.2
           },
           {
             "src": "/art/cast/wasteland-freya.webp",
-            "x": 66.5,
-            "w": 12.8,
+            "x": 66.3,
+            "w": 14.0,
             "y": 17.2
           },
           {
             "src": "/art/cast/wasteland-skitch.webp",
-            "x": 5.4,
-            "w": 14.6,
+            "x": 4.6,
+            "w": 14.9,
             "y": 13.8
           },
           {
             "src": "/art/cast/wasteland-ziggy.webp",
-            "x": 80.2,
-            "w": 16.7,
+            "x": 80.6,
+            "w": 17.4,
             "y": 12.1
           },
           {
             "src": "/art/cast/wasteland-baron.webp",
-            "x": 50.6,
-            "w": 17.8,
+            "x": 49.8,
+            "w": 19.6,
             "y": 14.7
           },
           {
             "src": "/art/cast/wasteland-roxy.webp",
-            "x": 35.4,
-            "w": 12.9,
+            "x": 35.2,
+            "w": 13.1,
             "y": 13.8
           },
           {
             "src": "/art/cast/wasteland-car-ziggy.webp",
-            "x": 66.4,
-            "w": 33.6,
+            "x": 67.6,
+            "w": 32.4,
             "y": 2.6
           },
           {
             "src": "/art/cast/wasteland-car-skitch.webp",
-            "x": 0,
-            "w": 37.8,
+            "x": 0.0,
+            "w": 36.7,
             "y": 3.4
           },
           {
             "src": "/art/cast/wasteland-car-roxy.webp",
-            "x": 30.3,
-            "w": 42.3,
-            "y": 0
+            "x": 32.6,
+            "w": 37.6,
+            "y": 0.0
           }
         ]
       }

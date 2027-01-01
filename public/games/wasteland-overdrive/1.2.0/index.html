@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wasteland Overdrive: Road to Oblivion</title>
+<meta name="claude:search" content="A 3D combat racing game set after an apocalypse, played in the browser. Pick one of twelve armoured cars and drivers, race ten themed stages with drifting, boost and signature powers, run a ten-stage campaign, or read the archive of character and world lore. Looks like a sculpted 3D render, with brass, copper and riveted steel steampunk instruments, tuning and salvage. Kart racer, car combat, arcade racing.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="blind"></div>
+<main id="ui"></main>
+<div id="hud" hidden>
+  <div class="shade"></div>
+  <div class="h-tl"><div class="tag tele"><div class="posr"><b><span id="hPos">1</span><sup id="hOrd">st</sup></b><i>of <span id="hOf">12</span></i></div><dl><div><dt>Lap</dt><dd id="hLap">1/3</dd></div><div><dt>Time</dt><dd id="hTime">0:00.00</dd></div></dl></div><ol id="hList"></ol><div class="h-strip"><b id="tSp">0</b><div><span>Boost</span><em id="tBo"><i></i></em><span>Armour</span><em id="tAr"><i></i></em></div></div></div>
+  <div class="h-tr"><canvas id="hMap" width="400" height="400"></canvas><img src="ui/compass.webp" alt=""></div><button id="hPause" aria-label="Pause"></button>
+  <div id="aim"></div><div class="h-mid"><div id="hBig"></div><div id="hWarn" hidden>Wrong way</div><div id="hMsg" aria-live="polite"></div><div id="hChain" hidden><b id="chN"></b><span id="chT"></span><em><i id="chB"></i></em></div></div>
+  <div class="h-bl" id="sch"><div class="car"><img id="scTop" alt=""><svg viewBox="0 0 100 150" aria-hidden="true"><path d="M4 22V4H22M78 4H96V22M96 128V146H78M22 146H4V128"/></svg></div><div class="zs"><div id="zA"><span>Armour <b id="zAt">100</b></span><em><i></i></em></div><div id="zF" class="w"><span>Plough <b id="zFt">100%</b></span><em><i></i></em></div><div id="zE" class="w"><span>Engine <b id="zEt">Normal</b></span><em><i></i></em></div><div id="zT" class="w"><span>Tyres <b id="zTt">100%</b></span><em><i></i></em></div></div></div>
+  <div id="lock"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-44-22V-44H-22M22-44H44V-22M44 22V44H22M-22 44H-44V22"/><path class="x" d="M-20-20L-8-8M20-20L8-8M20 20L8 8M-20 20L-8 8"/></svg><em><i id="lkB"></i></em></div><div id="hDir"></div><div class="h-br"><div id="hGun"><div class="gr"><span id="guI"></span><div><b id="guN"></b><em><i id="guB"></i></em></div><kbd id="guK">F</kbd></div><div class="gr"><span id="dpI"></span><div><b id="dpN"></b><em id="dpP"><u></u><u></u><u></u></em></div><kbd id="dpK">G</kbd></div></div><button id="hPow" aria-label="Use signature power"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="37.5"/><circle id="pwR" r="37.5" pathLength="100"/></svg><span id="pwI"></span><kbd id="pwK">E</kbd><span class="pn"><b id="pwN"></b><span id="pwT"></span></span></button><div class="h-dial"><img src="ui/gauge.webp" alt=""><svg id="hDial" viewBox="-3.5 -3.5 7 7" text-anchor="middle"></svg></div></div>
+</div>
+<div id="touch" hidden><div class="t-zone" aria-label="Slide to steer"><span class="t-hint">Slide to steer</span></div><div class="t-knob"><i></i></div><div class="t-l"><button data-k="l" aria-label="Steer left"></button><button data-k="r" aria-label="Steer right"></button></div><div class="t-r"><button data-k="th">Go</button><button data-k="br">Brake</button><button data-k="bo">Boost</button><button data-k="pw" aria-label="Signature power"><svg class="ring" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="37.5"/><circle id="tpR" r="37.5" pathLength="100"/></svg><span id="tpI"></span></button><button data-k="fi" aria-label="Fire guns"><svg class="ring" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="37.5"/><circle id="tfR" r="37.5" pathLength="100"/></svg><span id="tfI"></span></button><button data-k="dp" aria-label="Drop weapon"><span id="tdI"></span><b id="tdC">2</b></button><button data-k="dr">Drift</button></div></div>
+<div id="load"><img src="img/logo.webp" alt="Wasteland Overdrive: Road to Oblivion" width="1200" height="1085"><div class="load-b"><i id="loadBar"></i></div><p id="loadT">Lighting the boilers</p></div>
+<script type="module" src="js/main.js"></script>
+</body></html>
