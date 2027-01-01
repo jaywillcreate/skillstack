@@ -1271,8 +1271,15 @@
           }
         ]
       },
-      "live": "1.1.0",
+      "live": "1.1.1",
       "versions": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-31",
+          "notes": "A lighter download that opens sooner. The drivers, cars and roads look exactly the same. Your garage and records carry over.",
+          "files": 315,
+          "bytes": 59391832
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-31",
@@ -1408,7 +1415,7 @@
           },
           {
             "src": "/art/cast/wasteland-car-skitch.webp",
-            "x": 0.0,
+            "x": 0,
             "w": 37.8,
             "y": 3.4
           },
@@ -1416,7 +1423,7 @@
             "src": "/art/cast/wasteland-car-roxy.webp",
             "x": 30.3,
             "w": 42.3,
-            "y": 0.0
+            "y": 0
           }
         ]
       }
