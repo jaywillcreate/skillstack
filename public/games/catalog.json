@@ -1178,6 +1178,10 @@
           "Back on the road"
         ],
         [
+          "H",
+          "Show or hide the instruments"
+        ],
+        [
           "Esc or P",
           "Pause"
         ]
@@ -1187,7 +1191,8 @@
         "Single races against eleven rivals",
         "Time trials",
         "Twelve drivers, each with a car and a signature power",
-        "A garage for tuning and an archive of stories"
+        "A garage for tuning and an archive of stories",
+        "Trick chains that pay out scrap"
       ],
       "save": {
         "keys": [
@@ -1266,8 +1271,15 @@
           }
         ]
       },
-      "live": "1.0.0",
+      "live": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-31",
+          "notes": "All twelve drivers are rebuilt with new outfits, and you can step up close to them. Tricks now chain for scrap, and arrows on the road warn you of bends. New settings for steering help, keys, touch and screen. Your garage and records carry over.",
+          "files": 310,
+          "bytes": 67570619
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-30",
@@ -1283,7 +1295,7 @@
       "turn": true,
       "touch": [
         [
-          "Left and right",
+          "Slide your left thumb",
           "Steer, the car drives by itself"
         ],
         [
@@ -1341,6 +1353,10 @@
           "Look behind"
         ],
         [
+          "D-pad down",
+          "Back on the road"
+        ],
+        [
           "Menu",
           "Pause"
         ]
@@ -1350,38 +1366,38 @@
         "cast": [
           {
             "src": "/art/cast/wasteland-kage.webp",
-            "x": 19.6,
-            "w": 15.3,
+            "x": 18.8,
+            "w": 16.9,
             "y": 17.2
           },
           {
             "src": "/art/cast/wasteland-freya.webp",
-            "x": 64.7,
-            "w": 16.4,
+            "x": 66.5,
+            "w": 12.8,
             "y": 17.2
           },
           {
             "src": "/art/cast/wasteland-skitch.webp",
-            "x": 3.6,
-            "w": 18.3,
+            "x": 5.4,
+            "w": 14.6,
             "y": 13.8
           },
           {
             "src": "/art/cast/wasteland-ziggy.webp",
-            "x": 78,
-            "w": 21.2,
+            "x": 80.2,
+            "w": 16.7,
             "y": 12.1
           },
           {
             "src": "/art/cast/wasteland-baron.webp",
-            "x": 46.2,
-            "w": 26.5,
+            "x": 50.6,
+            "w": 17.8,
             "y": 14.7
           },
           {
             "src": "/art/cast/wasteland-roxy.webp",
-            "x": 33.5,
-            "w": 16.7,
+            "x": 35.4,
+            "w": 12.9,
             "y": 13.8
           },
           {
@@ -1392,7 +1408,7 @@
           },
           {
             "src": "/art/cast/wasteland-car-skitch.webp",
-            "x": 0,
+            "x": 0.0,
             "w": 37.8,
             "y": 3.4
           },
@@ -1400,7 +1416,7 @@
             "src": "/art/cast/wasteland-car-roxy.webp",
             "x": 30.3,
             "w": 42.3,
-            "y": 0
+            "y": 0.0
           }
         ]
       }
