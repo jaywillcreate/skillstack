@@ -1404,14 +1404,14 @@
         "cast": [
           {
             "src": "/art/cast/wasteland-kage.webp",
-            "x": 18.0,
+            "x": 18,
             "w": 17.9,
             "y": 17.2
           },
           {
             "src": "/art/cast/wasteland-freya.webp",
             "x": 66.3,
-            "w": 14.0,
+            "w": 14,
             "y": 17.2
           },
           {
@@ -1446,7 +1446,7 @@
           },
           {
             "src": "/art/cast/wasteland-car-skitch.webp",
-            "x": 0.0,
+            "x": 0,
             "w": 36.7,
             "y": 3.4
           },
@@ -1454,7 +1454,280 @@
             "src": "/art/cast/wasteland-car-roxy.webp",
             "x": 32.6,
             "w": 37.6,
+            "y": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "splattershift",
+      "title": "Splattershift",
+      "line": "Fifteen misfits take the night shift: twenty roads, a monster car, and zombies from curb to curb.",
+      "kind": "Zombie driving",
+      "poster": "/art/splattershift.webp",
+      "posterAlt": "Six drivers of Splattershift with three of their monster cars and two zombies: Clown-O-Death, Sister Slaughter, Psycho Billy, Mad Maxie, Slimeball and Toxic Tammy",
+      "focus": "50% 50%",
+      "controls": [
+        [
+          "A and D or left and right arrows",
+          "Steer"
+        ],
+        [
+          "W or up arrow",
+          "Gas"
+        ],
+        [
+          "S or down arrow",
+          "Brake"
+        ],
+        [
+          "Space",
+          "Drift"
+        ],
+        [
+          "Shift",
+          "Nitro"
+        ],
+        [
+          "E, F or Enter",
+          "Special"
+        ],
+        [
+          "1 to 3",
+          "Pick a mutation"
+        ],
+        [
+          "C",
+          "Change the camera"
+        ],
+        [
+          "Esc or P",
+          "Pause"
+        ]
+      ],
+      "modes": [
+        "Twenty arenas, each with its own zombies and three goals",
+        "Boss hunts and rival cars on the road",
+        "Overtime, an endless horde in any arena you have cleared",
+        "Daily shift, one arena with two twists that change every day",
+        "Fifteen drivers and fifteen cars, with upgrades and paint in the garage",
+        "Mutations that grow on your car while you drive",
+        "Four difficulty levels"
+      ],
+      "save": {
+        "keys": [
+          "splattershift.v1"
+        ],
+        "show": [
+          {
+            "label": "Arenas cleared",
+            "key": "splattershift.v1",
+            "path": "heat",
+            "as": "count",
+            "of": 20
+          },
+          {
+            "label": "Zombies flattened",
+            "key": "splattershift.v1",
+            "path": "tot.kills",
+            "as": "number"
+          },
+          {
+            "label": "Trophies",
+            "key": "splattershift.v1",
+            "path": "tro",
+            "as": "count",
+            "of": 24
+          },
+          {
+            "label": "Cars in the garage",
+            "key": "splattershift.v1",
+            "path": "cars",
+            "as": "count",
+            "of": 15
+          }
+        ],
+        "stamps": [
+          {
+            "name": "Clocked in",
+            "how": "Clear an arena",
+            "key": "splattershift.v1",
+            "path": "heat",
+            "as": "count",
+            "at": 1
+          },
+          {
+            "name": "Pest control",
+            "how": "Flatten 500 zombies",
+            "key": "splattershift.v1",
+            "path": "tot.kills",
+            "as": "number",
+            "at": 500
+          },
+          {
+            "name": "Big game",
+            "how": "Beat a boss",
+            "key": "splattershift.v1",
+            "path": "tot.boss",
+            "as": "number",
+            "at": 1
+          },
+          {
+            "name": "Half the county",
+            "how": "Clear 10 arenas",
+            "key": "splattershift.v1",
+            "path": "heat",
+            "as": "count",
+            "at": 10
+          },
+          {
+            "name": "End of the road",
+            "how": "Clear all twenty arenas",
+            "key": "splattershift.v1",
+            "path": "heat",
+            "as": "count",
+            "at": 20
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2027-01-01",
+          "notes": "First version on Skillstack",
+          "files": 825,
+          "bytes": 97403649
+        }
+      ],
+      "players": "One player",
+      "color": "orange",
+      "logo": "/art/logo/splattershift.webp",
+      "share": "/art/share/splattershift.jpg",
+      "touch": [
+        [
+          "Slide your left thumb",
+          "Steer, the gas is automatic"
+        ],
+        [
+          "Brake",
+          "Slow down"
+        ],
+        [
+          "Drift",
+          "Slide through a corner"
+        ],
+        [
+          "Nitro",
+          "Go faster"
+        ],
+        [
+          "Round skull button",
+          "Special"
+        ],
+        [
+          "Pause",
+          "Pause"
+        ]
+      ],
+      "pad": [
+        [
+          "Left stick or D-pad",
+          "Steer"
+        ],
+        [
+          "RT",
+          "Gas"
+        ],
+        [
+          "LT",
+          "Brake"
+        ],
+        [
+          "B",
+          "Drift"
+        ],
+        [
+          "A or RB",
+          "Nitro"
+        ],
+        [
+          "X or Y",
+          "Special"
+        ],
+        [
+          "Start",
+          "Pause"
+        ]
+      ],
+      "cast": {
+        "ratio": 2.282,
+        "cast": [
+          {
+            "src": "/art/cast/splatter-slime.webp",
+            "x": 55.8,
+            "w": 24.5,
+            "y": 18.6
+          },
+          {
+            "src": "/art/cast/splatter-sister.webp",
+            "x": 16.9,
+            "w": 23.7,
+            "y": 18.6
+          },
+          {
+            "src": "/art/cast/splatter-tammy.webp",
+            "x": 70.9,
+            "w": 16.7,
+            "y": 16.9
+          },
+          {
+            "src": "/art/cast/splatter-clown.webp",
+            "x": 6.3,
+            "w": 24.0,
+            "y": 16.9
+          },
+          {
+            "src": "/art/cast/splatter-maxie.webp",
+            "x": 44.5,
+            "w": 21.1,
+            "y": 16.9
+          },
+          {
+            "src": "/art/cast/splatter-billy.webp",
+            "x": 29.2,
+            "w": 25.8,
+            "y": 16.1
+          },
+          {
+            "src": "/art/cast/splatter-carnival.webp",
+            "x": 6.4,
+            "w": 33.5,
+            "y": 2.5
+          },
+          {
+            "src": "/art/cast/splatter-bio.webp",
+            "x": 57.2,
+            "w": 36.6,
+            "y": 2.5
+          },
+          {
+            "src": "/art/cast/splatter-gut.webp",
+            "x": 33.0,
+            "w": 32.3,
             "y": 0.0
+          },
+          {
+            "src": "/art/cast/splatter-shambler.webp",
+            "x": 0.0,
+            "w": 15.8,
+            "y": 1.7
+          },
+          {
+            "src": "/art/cast/splatter-cheer.webp",
+            "x": 80.7,
+            "w": 19.3,
+            "y": 1.7
           }
         ]
       }

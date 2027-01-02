@@ -2,7 +2,7 @@ import { castOf, digits, el, loadCatalog, nameOf, pinned } from './catalog.js';
 import { progress, stamps, started } from './saves.js';
 import './app.js';
 
-const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'], TILT = [-7, 5, -3, 8, -5, 4];
+const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky', 'orange'], TILT = [-7, 5, -3, 8, -5, 4];
 const tick = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 34 34'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M3 18L9 12L15 18L27 5L32 10L15 29Z'); p.setAttribute('fill', 'currentColor'); s.append(p); return s; };
 let games = [];
 function draw() {

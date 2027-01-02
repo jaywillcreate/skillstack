@@ -1,7 +1,7 @@
 import { day, el } from './catalog.js';
 import { fromDrop, fromFiles } from './unpack.js';
 
-const shop = document.getElementById('shop'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'], MAX = 3 * 1024 * 1024;
+const shop = document.getElementById('shop'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky', 'orange'], MAX = 3 * 1024 * 1024;
 let pass = '', cat = null, kind = '', pick = 0, note = null; // the pass lives only in this page: closing it signs you out
 
 async function ask(body) {

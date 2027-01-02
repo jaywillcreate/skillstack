@@ -5,7 +5,7 @@ import { controls } from './controls.js';
 import { takeTicket } from './ticket.js';
 import { installButton, isKept } from './app.js';
 
-const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
+const $ = id => document.getElementById(id), cab = $('cab'), shaft = $('shaft'), giant = shaft.querySelector('.giant'), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky', 'orange'];
 const wait = ms => new Promise(r => setTimeout(r, ms)), svg = (t, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); return n; };
 let floors = [], at = 0, busy = false, queued = null, grow = 1, raf = 0;
 

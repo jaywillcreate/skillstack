@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splattershift</title>
+<meta name="claude:search" content="Splattershift is a 3D comic-style zombie driving game for the browser. The player picks one of fifteen misfit drivers and fifteen monster cars, mows down hordes across twenty arenas, fights rival cars, pulls stunts and levels the car up mid-drive. It has a garage, profiles, a backstory, a daily challenge, trophies and touch controls for phones. Inked, chunky and green with slime.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="css/ui.css"><link rel="stylesheet" href="css/more.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="lib/three.core.min.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/cars.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/deco.js"><link rel="modulepreload" href="js/fx.js"><link rel="modulepreload" href="js/game.js"><link rel="modulepreload" href="js/input.js"><link rel="modulepreload" href="js/kit.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/play.js"><link rel="modulepreload" href="js/post.js"><link rel="modulepreload" href="js/props.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/unpack.js">
+</head>
+<body class="booting">
+<canvas id="gl" aria-label="Game view"></canvas>
+<div id="speed" aria-hidden="true"></div><div id="gooed" aria-hidden="true"></div><div id="redv" aria-hidden="true"></div>
+
+<section id="boot" class="scr on"><img src="img/logo.webp" alt="Splattershift" width="620" height="520"><div class="tube"><i id="bootbar"></i></div><p id="bootmsg">Warming up the engine</p></section>
+
+<section id="menu" class="scr">
+  <img class="logo" src="img/logo.webp" alt="Splattershift" width="620" height="520">
+  <nav id="gate" aria-label="Main menu">
+    <svg viewBox="0 0 430 346" preserveAspectRatio="none" aria-hidden="true"><path class="slot2" d="M60 84V262 M163 84V262 M266 84V262 M369 84V262 M60 173H369"/><path class="slot" d="M60 84V262 M163 84V262 M266 84V262 M369 84V262 M60 173H369"/></svg>
+    <button data-go="stages" style="--x:60;--y:84"><b>1</b><span>Drive</span></button>
+    <button data-go="garage" style="--x:60;--y:262"><b>2</b><span>Garage</span></button>
+    <button data-go="files" style="--x:163;--y:84"><b>3</b><span>Profiles</span></button>
+    <button data-go="story" style="--x:163;--y:262"><b>4</b><span>Backstory</span></button>
+    <button data-go="career" style="--x:266;--y:84"><b>5</b><span>Career</span></button>
+    <button data-go="daily" style="--x:266;--y:262"><b>6</b><span>Daily shift</span></button>
+    <button data-go="how" style="--x:369;--y:84"><b>7</b><span>How to play</span></button>
+    <button data-go="opts" style="--x:369;--y:262"><b>R</b><span>Settings</span></button>
+    <div id="knob" aria-hidden="true"><img src="ui/i_knob.webp" alt=""></div>
+  </nav>
+  <div id="mplay"><button class="btn go" data-go="stages"><i class="ic skullsign"></i>Drive</button><button class="btn rust" data-go="daily">Daily shift</button><div><button class="btn steel" data-go="story">Story</button><button class="btn steel" data-go="how">How to</button><button class="btn steel" data-go="opts">Settings</button></div></div>
+  <div id="mcrew" class="nplate"></div><div class="bank"></div><i class="dripTL"></i>
+</section>
+
+<section id="stages" class="scr page"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>Select arena</span></h2><i class="drip a"></i></div><div class="bank"></div></header>
+  <div id="aview"><div id="apic"></div><div class="win"></div><i class="w1"></i><i class="spk2"></i><div id="aname"></div></div>
+  <div id="astrip"><button id="aprev" class="chev" aria-label="Previous arena"></button><div id="route" tabindex="-1"></div><button id="anext" class="chev n" aria-label="Next arena"></button></div>
+  <aside id="sdet" class="panel haz"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab">Arena intel</h3><div class="in"></div></aside></section>
+
+<section id="garage" class="scr page"><header class="top g"><div class="glogo"><img src="img/logo.webp" alt="Splattershift"><span>Garage <b>•</b> Vehicle selection</span></div><div class="bank"></div><button id="gwho" class="nplate" data-go="files"></button><i class="drip a"></i></header>
+  <aside id="gl_" class="panel rail"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab rust" id="gcount"></h3><div id="gcars" class="in"></div></aside>
+  <div id="gmid"><div id="gname" class="placard"></div><div id="gpaint" class="panel rail" hidden></div></div>
+  <aside id="gr_" class="panel rail"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab rust">Vehicle upgrades</h3><div id="gup" class="in"></div></aside>
+  <footer class="deck"><div class="dk hz"><button class="btn red" data-go="menu">Back</button></div><div class="dk mid"><button class="btn steel" id="gpnt"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M10 18h18v26H10zM14 10h10v8H14zM16 5h6v5h-6z" fill="#d8d2c0" stroke="#15100e" stroke-width="3"/><path d="M28 6l9-4M28 9h10M28 12l8 4" stroke="#d8d2c0" stroke-width="2.5"/></svg>Paint</button><button class="btn green" id="geq">Equip</button></div><div class="dk hz r"><button class="btn hazb" id="gtest"><span>Test drive</span></button></div></footer></section>
+
+<section id="files" class="scr page"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>Drivers roster</span></h2><i class="drip a"></i></div><div id="ftabs" role="tablist"><button role="tab" data-t="d">Drivers</button><button role="tab" data-t="c">Cars</button><button role="tab" data-t="z">Zombies</button></div><div class="bank"></div></header>
+  <aside class="panel rail" id="fl_"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab" id="flt">Select driver</h3><div id="flist" class="in"></div></aside>
+  <div id="fview"><div id="fsheet" hidden></div><div id="fplate" class="cplate"></div></div>
+  <aside class="panel rail" id="fd_"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab red" id="fdt">Driver profile</h3><div class="in"><article id="fdoc"></article><div id="fbtn"></div></div></aside></section>
+
+<section id="career" class="scr page"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>Career</span></h2><i class="drip a"></i></div><div class="bank"></div></header>
+  <aside class="panel haz" id="cl_"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab">Your record</h3><div class="in" id="crec"></div></aside>
+  <section class="panel rail" id="cr_"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab rust" id="ctt">Trophies</h3><div class="in" id="ctro"></div></section></section>
+
+<section id="daily" class="scr page junk"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>Daily shift</span></h2><i class="drip a"></i></div><div class="bank"></div></header><div class="panel haz wide" id="dpan"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><div class="in" id="dbox"></div></div></section>
+
+<section id="story" class="scr page junk"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>The backstory</span></h2><i class="drip a"></i></div><div class="bank"></div></header>
+  <div id="comic"></div><footer><button id="cprev" class="btn rust">Previous</button><div id="cdots"></div><button id="cnext" class="btn green">Next</button></footer></section>
+
+<section id="how" class="scr page junk"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>How to play</span></h2><i class="drip a"></i></div><div class="bank"></div></header><div class="panel haz wide"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><div id="howb" class="in"></div></div></section>
+<section id="opts" class="scr page junk"><header class="top"><button class="bk" data-go="menu"><kbd>Esc</kbd>Back</button><div class="sign"><i class="spk"></i><h2><span>Settings</span></h2><i class="drip a"></i></div><div class="bank"></div></header><div class="panel rail wide"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><div id="optb" class="in"></div></div></section>
+
+<section id="hud" class="scr" aria-live="off"><i class="dripTL"></i><i class="dripTR"></i>
+  <div id="hscore"><p id="hsc">Score: <b>0</b></p><p id="hkl"><span>Kills: <b>0</b></span></p><i class="ic hskull"></i></div><div id="hscrap"><i class="ic bolt"></i><b>0</b></div>
+  <div id="htimer"><p></p></div><div id="hroad"><i id="hfill"></i><em id="hcar"></em><span id="hend"></span></div><div id="hxp"><b id="hlv">1</b><div><i></i></div></div>
+  <div id="hboss" hidden><span></span><div><i></i></div></div>
+  <div id="hradar"><canvas width="420" height="420"></canvas></div><div id="hahead"></div><button id="hpause" aria-label="Pause"><i></i><i></i></button>
+  <div id="hev" hidden><p><b></b><em></em></p><small></small><div><i></i></div></div><div id="hpw"></div><div id="hfury"><span>Fury</span><div><i></i></div></div><div id="hst" aria-hidden="true"></div><div id="hjobs"></div><div id="hnew" hidden></div><div id="hmini" aria-hidden="true"></div><div id="hmut"></div><div id="hcombo" hidden><b></b><span>Splatter!</span><em></em></div><div id="hsay" role="status"></div><div id="hcount"></div>
+  <div id="harm"><p id="hcn"></p><div class="segw"><i></i></div><b></b></div><div id="hnos"><div class="segw"><i></i></div></div>
+  <button id="hsp" aria-label="Special"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" class="a"/><circle cx="50" cy="50" r="41" class="b" pathLength="100"/></svg><i class="ic skullsign"></i><span></span><kbd>E</kbd></button>
+  <div id="hgear"><i class="ic knob"></i><p>Gear <b>1</b></p></div><div id="hspeed"><svg viewBox="0 0 470 476" aria-hidden="true"></svg></div>
+  <div id="touch"><div id="tpad"><i></i></div><div id="tbtn"><button data-s="1" aria-label="Steer left"></button><button data-s="-1" aria-label="Steer right"></button></div><button data-b="brake">Brake</button><button data-b="drift">Drift</button><button data-b="nitro">Nitro</button></div>
+</section>
+<section id="cards" class="scr over"><div class="sign"><h2><span>Mutation!</span></h2><i class="drip a"></i></div><p>Your car grew. Pick what it grew.</p><div id="cardl"></div></section>
+<section id="pause" class="scr over"><div class="panel haz"><i class="w1"></i><i class="w2"></i><i class="cog c1"></i><i class="drip b"></i><h3 class="ptab">Pulled over</h3><div class="in col"><div id="pjobs"></div><button class="btn go" id="presume">Keep driving</button><button class="btn steel" id="prestart">Restart arena</button><button class="btn steel" id="pfull">Full screen</button><button class="btn rust" id="pquit">Quit to menu</button></div></div></section>
+<nav id="mnav" aria-label="Sections"><button data-go="menu"><i class="ic knob"></i>Home</button><button data-go="stages"><i class="ic warn"></i>Arenas</button><button data-go="garage"><i class="ic bolt"></i>Garage</button><button data-go="files"><i class="ic hskull"></i>Crew</button><button data-go="career"><i class="ic skull"></i>Career</button></nav>
+<section id="load" class="scr over"><div id="lcard"></div><div id="lwho"></div><div class="tube"><i id="lbar"></i></div><p id="ltip"></p></section>
+<section id="end" class="scr junk"><div id="endb"></div></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

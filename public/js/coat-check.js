@@ -3,7 +3,7 @@ import { copies, current, handIn, keepCopy, lastVersion, progress, restore } fro
 import { takeTicket } from './ticket.js';
 import './app.js';
 
-const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
+const $ = id => document.getElementById(id), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky', 'orange'];
 let games = [], hush;
 const say = t => { $('toast').textContent = t; clearTimeout(hush); hush = setTimeout(() => { $('toast').textContent = ''; }, 5000); };
 const when = d => `${day(d)}, ${new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;

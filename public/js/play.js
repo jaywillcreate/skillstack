@@ -5,7 +5,7 @@ import { takeTicket } from './ticket.js';
 import { controls, sheet } from './controls.js';
 import { isKept, keepOffline } from './app.js';
 
-const $ = id => document.getElementById(id), frame = $('frame'), q = new URLSearchParams(location.search), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky'];
+const $ = id => document.getElementById(id), frame = $('frame'), q = new URLSearchParams(location.search), COLORS = ['mint', 'lemon', 'violet', 'pink', 'sky', 'orange'];
 const mb = n => (n / 1e6).toFixed(1);
 const again = () => location.reload();
 function oops(title, text, ...more) {

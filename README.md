@@ -7,6 +7,9 @@ A game site shaped like an elevator. Every floor is another game: press a button
 | 1 | Waddle Legends | `public/games/waddle-legends` |
 | 2 | Sorahana | `public/games/sorahana` |
 | 3 | Zombie Kittens | `public/games/zombie-kittens` |
+| 4 | The Late Shift | `public/games/late-shift` |
+| 5 | Wasteland Overdrive | `public/games/wasteland-overdrive` |
+| 6 | Splattershift | `public/games/splattershift` |
 
 There is nothing to install and no build step. You need Node 20 or newer.
 
@@ -94,7 +97,7 @@ If you give a game a new save format, keep reading the old one.
 
 `public/games/catalog.json` lists the games in floor order. Worth filling in for a new game:
 
-- `color`: `mint`, `lemon`, `violet`, `pink` or `sky`
+- `color`: `mint`, `lemon`, `violet`, `pink`, `sky` or `orange`
 - `controls`, `touch`, `pad`, `modes`: the lists on the floor's tiles. `touch` and `pad` are the touch screen and gamepad controls.
 - `warning`: what is in a game for adults, in one sentence. It adds a Mature label, and players must agree before the game loads. It does not check anyone's age.
 - `turn`: set to `true` to ask phone players to turn sideways. Leave it out if the game asks by itself.
