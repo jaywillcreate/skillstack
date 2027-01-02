@@ -1792,6 +1792,7 @@
       ],
       "modes": [
         "Thirty-five trials in five realms: first the cube, then its guardian",
+        "Clues hidden around each cube, kept in your notes",
         "Three stars in every trial",
         "Eleven relics that make you stronger",
         "Hall of guardians, where you can look at every boss, cube and the hero",
@@ -1867,8 +1868,15 @@
           }
         ]
       },
-      "live": "1.0.0",
+      "live": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2027-01-02",
+          "notes": "The guardians, the hero and the cube have a new look. Clues now hide around the cube and go in your notes. The menu opens sooner, and trials load faster on your next visit.",
+          "files": 1,
+          "bytes": 2648797
+        },
         {
           "version": "1.0.0",
           "date": "2027-01-02",
@@ -1938,54 +1946,54 @@
         ]
       ],
       "cast": {
-        "ratio": 1.923,
+        "ratio": 1.913,
         "cast": [
           {
             "src": "/art/cast/qube-boss23.webp",
-            "x": 5.8,
-            "w": 49.3,
+            "x": 7.1,
+            "w": 46.0,
             "y": 11.6
           },
           {
             "src": "/art/cast/qube-boss28.webp",
-            "x": 56.2,
-            "w": 40.5,
+            "x": 56.0,
+            "w": 40.7,
             "y": 10.1
           },
           {
             "src": "/art/cast/qube-boss6.webp",
             "x": 0.0,
-            "w": 35.2,
+            "w": 34.4,
             "y": 3.9
           },
           {
             "src": "/art/cast/qube-boss19.webp",
-            "x": 79.5,
-            "w": 20.5,
+            "x": 79.4,
+            "w": 20.6,
             "y": 3.9
           },
           {
             "src": "/art/cast/qube-boss2.webp",
-            "x": 25.4,
-            "w": 27.9,
+            "x": 25.2,
+            "w": 27.7,
             "y": 1.6
           },
           {
             "src": "/art/cast/qube-boss18.webp",
-            "x": 51.0,
-            "w": 34.8,
+            "x": 50.8,
+            "w": 34.9,
             "y": 1.6
           },
           {
             "src": "/art/cast/qube-cube1.webp",
-            "x": 42.8,
-            "w": 22.2,
+            "x": 42.5,
+            "w": 22.3,
             "y": 56.6
           },
           {
             "src": "/art/cast/qube-hero1.webp",
-            "x": 47.5,
-            "w": 12.6,
+            "x": 47.1,
+            "w": 13.1,
             "y": 0.0
           }
         ]
