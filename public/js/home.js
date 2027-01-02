@@ -44,7 +44,7 @@ const fresh = f => !f.vacant && !pinned(f) && news(f).length > 0;
 let page = 0, perPage = 0;
 function sign(f) {
   const box = $('floors').querySelector('.sign'); if (!box) return;
-  box.className = 'sign c-' + color(f); box.replaceChildren(f.vacant ? el('span', { class: 'sq' }, 'Vacant') : nameOf(f), fresh(f) && el('i', { class: 'tag' }, 'New'));
+  box.className = 'sign c-' + color(f); box.replaceChildren(...[f.vacant ? el('span', { class: 'sq' }, 'Vacant') : nameOf(f), fresh(f) && el('i', { class: 'tag' }, 'New')].filter(Boolean));
 }
 function fitKeys() {
   const box = $('floors'), st = getComputedStyle(box), k = parseFloat(st.getPropertyValue('--k')) || 48, g = parseFloat(st.rowGap) || 8, w = box.clientWidth - parseFloat(st.paddingLeft) * 2, h = box.clientHeight - parseFloat(st.paddingTop) * 2;
