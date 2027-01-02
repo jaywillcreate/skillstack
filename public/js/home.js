@@ -40,18 +40,39 @@ function scene(f) {
 }
 /** An update is only news to someone who gets it, so not to players who chose another version. */
 const fresh = f => !f.vacant && !pinned(f) && news(f).length > 0;
+/** The floor buttons: a sign with the game's logo above a keypad. Floors that don't fit go on more pages, so the building can keep growing. */
+let page = 0, perPage = 0;
+function sign(f) {
+  const box = $('floors').querySelector('.sign'); if (!box) return;
+  box.className = 'sign c-' + color(f); box.replaceChildren(f.vacant ? el('span', { class: 'sq' }, 'Vacant') : nameOf(f), fresh(f) && el('i', { class: 'tag' }, 'New'));
+}
+function fitKeys() {
+  const box = $('floors'), st = getComputedStyle(box), k = parseFloat(st.getPropertyValue('--k')) || 48, g = parseFloat(st.rowGap) || 8, w = box.clientWidth - parseFloat(st.paddingLeft) * 2, h = box.clientHeight - parseFloat(st.paddingTop) * 2;
+  const cols = Math.max(4, Math.floor((w + g) / (k + g))), sg = box.querySelector('.sign'), room = h - (sg && sg.offsetParent ? 60 + g : 0), free = getComputedStyle(box).overflowY !== 'hidden';
+  const rows = r => free ? 2 : Math.max(1, Math.floor((r + g) / (k + g)));
+  let per = cols * rows(room); if (floors.length > per) per = cols * rows(room - 44 - g);
+  box.style.setProperty('--cols', cols); return per;
+}
+function keys() {
+  const box = $('floors').querySelector('.keypad'), n = Math.ceil(floors.length / perPage), set = floors.slice(page * perPage, (page + 1) * perPage), here = floors[at];
+  box.replaceChildren(...set.map(f => el('button', { class: `fl c-${color(f)}${f.vacant ? ' empty' : ''}`, type: 'button', title: f.title, 'aria-pressed': String(f === here), 'aria-label': `Floor ${f.floor}, ${f.title}${fresh(f) ? ', updated' : ''}`, onclick: () => ride(floors.indexOf(f)), onmouseenter: () => sign(f), onfocus: () => sign(f), onmouseleave: () => sign(floors[at]), onblur: () => sign(floors[at]) }, digits(f.floor), fresh(f) && el('i', { class: 'dot' }))));
+  const more = $('floors').querySelector('.pages'); more.hidden = n < 2; if (n < 2) return;
+  const step = (d, label, path) => { const s = svg('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' }); s.append(svg('path', { d: path, fill: 'none', stroke: 'currentColor', 'stroke-width': 3.5, 'stroke-linecap': 'square' })); const b = el('button', { type: 'button', 'aria-label': label, 'data-d': d, onclick: () => { page += d; keys(); ($('floors').querySelector(`.pages [data-d="${d}"]:not([disabled])`) || $('floors').querySelector('.pages button:not([disabled])'))?.focus(); } }, s); b.disabled = page + d < 0 || page + d >= n; return b; };
+  more.replaceChildren(step(-1, 'Lower floors', 'M13 4L6 10L13 16'), el('span', { 'aria-live': 'polite' }, set.length > 1 ? `Floors ${set[0].floor} to ${set.at(-1).floor}` : `Floor ${set[0].floor}`), step(1, 'Higher floors', 'M7 4L14 10L7 16'));
+}
 function panel() {
-  $('floors').replaceChildren(...[...floors].reverse().map(f => el('button', { class: 'fl c-' + color(f), type: 'button', 'aria-pressed': String(f === floors[at]), 'aria-label': `Floor ${f.floor}, ${f.title}${fresh(f) ? ', updated' : ''}`, onclick: () => ride(floors.indexOf(f)) }, el('b', {}, digits(f.floor)), el('span', {}, f.title), fresh(f) && el('i', { class: 'tag' }, 'New'))));
-  // Bring the lit button into view inside its own panel. scrollIntoView would move the whole page.
-  const box = $('floors'), b = box.querySelector('[aria-pressed=true]').getBoundingClientRect(), r = box.getBoundingClientRect();
-  if (b.top < r.top || b.bottom > r.bottom) box.scrollTop += b.top - r.top - (r.height - b.height) / 2;
-  if (b.left < r.left || b.right > r.right) box.scrollLeft += b.left - r.left - (r.width - b.width) / 2;
+  const box = $('floors');
+  if (!box.firstChild) box.append(el('div', { class: 'sign', 'aria-hidden': 'true' }), el('div', { class: 'keypad' }), el('div', { class: 'pages', hidden: true }));
+  const had = box.contains(document.activeElement) && document.activeElement.classList.contains('fl');
+  perPage = fitKeys(); page = Math.floor(at / perPage); keys(); sign(floors[at]);
+  if (had) box.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
 }
 const spread = () => Math.min(66, 22 * (floors.length - 1) || 0), angle = i => floors.length < 2 ? 0 : -spread() + 2 * spread() * i / (floors.length - 1);
 function dial() {
   const s = svg('svg', { viewBox: '0 0 240 128' });
   s.append(svg('path', { d: 'M8 128A112 112 0 0 1 232 128H176A56 56 0 0 0 64 128Z', fill: '#fff' }));
-  if (floors.length <= 9) floors.forEach((f, i) => { const a = (angle(i) - 90) * Math.PI / 180, t = svg('text', { x: 120 + 84 * Math.cos(a), y: 128 + 84 * Math.sin(a) + 11, 'text-anchor': 'middle', 'font-family': 'Squada', 'font-size': 34, fill: '#100C18' }); t.textContent = f.floor; s.append(t); });
+  const every = floors.length < 10 ? 1 : Math.ceil(floors.length / 6); // a tall building numbers every second or third floor
+  floors.forEach((f, i) => { if (i % every) return; const a = (angle(i) - 90) * Math.PI / 180, t = svg('text', { x: 120 + 84 * Math.cos(a), y: 128 + 84 * Math.sin(a) + 11, 'text-anchor': 'middle', 'font-family': 'Squada', 'font-size': floors.length < 10 ? 34 : 29, fill: '#100C18' }); t.textContent = f.floor; s.append(t); });
   const n = svg('g', { class: 'needle' }); n.style.transformOrigin = '120px 128px'; n.append(svg('path', { d: 'M108 128L120 66L132 128Z', fill: '#100C18' })); s.append(n);
   $('dial').replaceChildren(s, el('p', { class: 'sq' }, el('span', {}, 'Floor'), el('em', { style: 'font-style:normal' })));
 }
@@ -110,13 +131,14 @@ async function ride(i, first) {
 
 try {
   const games = await loadCatalog();
-  floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'sky' }];
+  floors = [...games, { id: '', floor: games.length + 1, title: 'Vacant', vacant: true, color: 'mint' }];
   dial(); directory();
   nudge(); installButton($('install'));
   const want = floors.findIndex(f => f.id && f.id === wanted());
   const back = lastPlayed(games); // no floor asked for: open where this player left off
   await ride(want >= 0 ? want : back ? floors.indexOf(back) : 0, true);
   new ResizeObserver(letters).observe(shaft);
+  new ResizeObserver(() => { if (fitKeys() !== perPage) panel(); }).observe($('floors'));
   addEventListener('hashchange', () => { const i = floors.findIndex(f => f.id && f.id === location.hash.slice(1)); if (i >= 0) ride(i); });
   $('go').addEventListener('click', e => { if (!e.currentTarget.hasAttribute('href') || calm() || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const to = e.currentTarget.href; doorNumber(floors[at]); cab.classList.add('shut'); setTimeout(() => { location.href = to; }, 480); });
   addEventListener('pageshow', e => { if (e.persisted) { cab.classList.remove('shut'); scene(floors[at]); panel(); about(floors[at]); nudge(); } });

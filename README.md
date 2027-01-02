@@ -10,6 +10,7 @@ A game site shaped like an elevator. Every floor is another game: press a button
 | 4 | The Late Shift | `public/games/late-shift` |
 | 5 | Wasteland Overdrive | `public/games/wasteland-overdrive` |
 | 6 | Splattershift | `public/games/splattershift` |
+| 7 | Qube | `public/games/qube` |
 
 There is nothing to install and no build step. You need Node 20 or newer.
 

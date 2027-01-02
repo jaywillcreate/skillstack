@@ -1684,7 +1684,7 @@
           {
             "src": "/art/cast/splatter-clown.webp",
             "x": 6.3,
-            "w": 24.0,
+            "w": 24,
             "y": 16.9
           },
           {
@@ -1713,13 +1713,13 @@
           },
           {
             "src": "/art/cast/splatter-gut.webp",
-            "x": 33.0,
+            "x": 33,
             "w": 32.3,
-            "y": 0.0
+            "y": 0
           },
           {
             "src": "/art/cast/splatter-shambler.webp",
-            "x": 0.0,
+            "x": 0,
             "w": 15.8,
             "y": 1.7
           },
@@ -1728,6 +1728,265 @@
             "x": 80.7,
             "w": 19.3,
             "y": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "qube",
+      "title": "Qube",
+      "line": "Turn a clockwork puzzle cube, solve its sides, then fight the guardian sealed inside.",
+      "kind": "Puzzles and boss fights",
+      "poster": "/art/qube.webp",
+      "posterAlt": "The Puzzler with a clockwork cube and six of the guardians of Qube: a brass dragon, a winged serpent, a stone giant, a diver, a crystal knight and a clock-faced skeleton",
+      "focus": "50% 50%",
+      "controls": [
+        [
+          "Drag the mouse",
+          "Turn the cube, move a piece"
+        ],
+        [
+          "1 to 6",
+          "Open a side of the cube"
+        ],
+        [
+          "H",
+          "Use an Insight, a hint"
+        ],
+        [
+          "R",
+          "Start a side over"
+        ],
+        [
+          "F",
+          "Hide or show the panels"
+        ],
+        [
+          "W A S D or arrows",
+          "Move in a fight, answer a cipher"
+        ],
+        [
+          "J or click",
+          "Strike"
+        ],
+        [
+          "K or right click",
+          "Heavy strike"
+        ],
+        [
+          "Space",
+          "Dodge"
+        ],
+        [
+          "Shift or L",
+          "Aegis, tap late to parry"
+        ],
+        [
+          "E or Q",
+          "Cipher Burst"
+        ],
+        [
+          "Esc",
+          "Pause"
+        ]
+      ],
+      "modes": [
+        "Thirty-five trials in five realms: first the cube, then its guardian",
+        "Three stars in every trial",
+        "Eleven relics that make you stronger",
+        "Hall of guardians, where you can look at every boss, cube and the hero",
+        "Story, standard or master combat, and all trials open if you like"
+      ],
+      "save": {
+        "keys": [
+          "qube-save-1"
+        ],
+        "show": [
+          {
+            "label": "Guardians beaten",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "count",
+            "of": 35
+          },
+          {
+            "label": "Stars",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "sum",
+            "of": 105
+          },
+          {
+            "label": "Relics found",
+            "key": "qube-save-1",
+            "path": "rel",
+            "as": "count",
+            "of": 11
+          }
+        ],
+        "stamps": [
+          {
+            "name": "First lock",
+            "how": "Beat a guardian",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "count",
+            "at": 1
+          },
+          {
+            "name": "Realm opened",
+            "how": "Beat seven guardians",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "count",
+            "at": 7
+          },
+          {
+            "name": "Collector",
+            "how": "Find five different relics",
+            "key": "qube-save-1",
+            "path": "rel",
+            "as": "count",
+            "at": 5
+          },
+          {
+            "name": "Star maker",
+            "how": "Earn 50 stars",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "sum",
+            "at": 50
+          },
+          {
+            "name": "Last seal",
+            "how": "Beat all 35 guardians",
+            "key": "qube-save-1",
+            "path": "st",
+            "as": "count",
+            "at": 35
+          }
+        ]
+      },
+      "live": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2027-01-02",
+          "notes": "First version on Skillstack",
+          "files": 1,
+          "bytes": 2475409
+        }
+      ],
+      "players": "One player",
+      "color": "sky",
+      "logo": "/art/logo/qube.webp",
+      "share": "/art/share/qube.jpg",
+      "touch": [
+        [
+          "Drag",
+          "Turn the cube, move a piece"
+        ],
+        [
+          "Tap a side",
+          "Open it"
+        ],
+        [
+          "Stick",
+          "Move in a fight"
+        ],
+        [
+          "Strike and heavy buttons",
+          "Attack"
+        ],
+        [
+          "Dodge, Aegis and Burst buttons",
+          "Dodge, block and Cipher Burst"
+        ],
+        [
+          "Pause",
+          "Pause"
+        ]
+      ],
+      "pad": [
+        [
+          "Left stick",
+          "Move in a fight"
+        ],
+        [
+          "X",
+          "Strike"
+        ],
+        [
+          "Y",
+          "Heavy strike"
+        ],
+        [
+          "A",
+          "Dodge"
+        ],
+        [
+          "B",
+          "Cipher Burst"
+        ],
+        [
+          "LB or LT",
+          "Aegis"
+        ],
+        [
+          "D-pad",
+          "Answer a cipher"
+        ]
+      ],
+      "cast": {
+        "ratio": 1.923,
+        "cast": [
+          {
+            "src": "/art/cast/qube-boss23.webp",
+            "x": 5.8,
+            "w": 49.3,
+            "y": 11.6
+          },
+          {
+            "src": "/art/cast/qube-boss28.webp",
+            "x": 56.2,
+            "w": 40.5,
+            "y": 10.1
+          },
+          {
+            "src": "/art/cast/qube-boss6.webp",
+            "x": 0.0,
+            "w": 35.2,
+            "y": 3.9
+          },
+          {
+            "src": "/art/cast/qube-boss19.webp",
+            "x": 79.5,
+            "w": 20.5,
+            "y": 3.9
+          },
+          {
+            "src": "/art/cast/qube-boss2.webp",
+            "x": 25.4,
+            "w": 27.9,
+            "y": 1.6
+          },
+          {
+            "src": "/art/cast/qube-boss18.webp",
+            "x": 51.0,
+            "w": 34.8,
+            "y": 1.6
+          },
+          {
+            "src": "/art/cast/qube-cube1.webp",
+            "x": 42.8,
+            "w": 22.2,
+            "y": 56.6
+          },
+          {
+            "src": "/art/cast/qube-hero1.webp",
+            "x": 47.5,
+            "w": 12.6,
+            "y": 0.0
           }
         ]
       }
